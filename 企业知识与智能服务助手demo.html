@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>氢璞创能 · 企业知识与智能服务助手（智能知识库工作台）</title>
+<style>
+:root{
+  --bg:#f2f5f9; --panel:#fff; --panel2:#f8fafc; --ink:#182432; --muted:#5c6f82; --line:#dde5ee;
+  --brand:#0e7490; --brand-d:#155e75; --brand-soft:#ecfeff;
+  --blue:#2563eb; --blue-soft:#eff6ff; --amber:#d97706; --amber-soft:#fffbeb;
+  --green:#059669; --green-soft:#ecfdf5; --red:#dc2626; --red-soft:#fef2f2;
+  --violet:#7c3aed; --violet-soft:#f5f3ff;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"Microsoft YaHei",monospace;
+  --shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--blue));width:0;z-index:100}
+nav{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:10px 18px;flex-wrap:wrap}
+.brandmark{font-weight:800;color:var(--brand-d);margin-right:10px;white-space:nowrap;font-size:15px}
+.brandmark em{font-style:normal;color:var(--blue)}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:7px;white-space:nowrap;transition:.15s}
+nav a:hover{background:var(--panel2);color:var(--ink)}
+nav a.active{background:var(--brand-soft);color:var(--brand-d);font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px 70px}
+section{padding:44px 0 8px;scroll-margin-top:64px}
+.eyebrow{color:var(--brand);font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+h2{font-size:26px;line-height:1.3;margin:6px 0;color:#0f172a;font-weight:800}
+h3{font-size:18px;margin:22px 0 10px;color:#0f172a;font-weight:700}
+h4{font-size:15px;margin:12px 0 6px;color:var(--brand-d);font-weight:700}
+p{margin:8px 0;color:#33415}
+p{color:#334155}
+.lead{font-size:15.5px;color:#475569;max-width:920px}
+.muted{color:var(--muted)} .small{font-size:12.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
+.hero{background:linear-gradient(135deg,#ffffff 0%,#ecfeff 55%,#eff6ff 100%);border:1px solid var(--line);border-radius:18px;padding:32px 30px;margin-top:22px;box-shadow:var(--shadow)}
+.hero h1{font-size:30px;line-height:1.25;color:#0f172a;font-weight:800;margin-bottom:8px}
+.hero .tag{display:inline-block;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px;letter-spacing:.04em}
+.hero .sub{font-size:16px;color:#475569;max-width:860px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.meta div{font-size:13px}.meta b{color:var(--brand-d)}
+.kpi{padding:16px 14px;text-align:center;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.kpi .v{font-size:28px;font-weight:800;color:var(--brand-d);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:13px;color:var(--muted);font-weight:600}
+.kpi .l{font-size:12.5px;color:var(--muted);margin-top:5px}
+.kpi.blue .v{color:var(--blue)}.kpi.amber .v{color:var(--amber)}.kpi.green .v{color:var(--green)}.kpi.violet .v{color:var(--violet)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+.step{border:1px solid var(--line);border-radius:12px;padding:13px 12px;background:var(--panel);cursor:pointer;transition:.18s}
+.step:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.step.active{border-color:var(--brand);background:var(--brand-soft)}
+.step .n{width:25px;height:25px;border-radius:50%;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-bottom:7px}
+.step .t{font-weight:700;font-size:14px;color:#0f172a}
+.step .d{font-size:12px;color:var(--muted);margin-top:2px}
+.step-detail{margin-top:4px;padding:16px 18px;border-radius:12px;background:var(--brand-soft);border:1px solid #a5f3fc;display:none}
+.step-detail.show{display:block}
+.step-detail .ev{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13.5px}
+.step-detail .ev b{color:var(--brand-d)}
+.note{border-left:4px solid var(--brand);background:var(--brand-soft);padding:12px 15px;border-radius:0 10px 10px 0;margin:12px 0;font-size:13.5px}
+.note.warn{border-color:var(--amber);background:var(--amber-soft)}
+.note.info{border-color:var(--blue);background:var(--blue-soft)}
+.note b{color:#0f172a}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;margin:1px 2px}
+.p-ok{background:var(--green-soft);color:var(--green)}.p-ng{background:var(--red-soft);color:var(--red)}
+.p-info{background:var(--blue-soft);color:var(--blue)}.p-warn{background:var(--amber-soft);color:var(--amber)}
+.p-vio{background:var(--violet-soft);color:var(--violet)}.p-brand{background:var(--brand-soft);color:var(--brand-d)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);color:#475569;font-weight:700;font-size:12.5px;white-space:nowrap}
+tbody tr:hover{background:var(--brand-soft)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;border:none;border-radius:9px;padding:9px 16px;font-size:13.5px;font-weight:700;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--brand-d);border:1px solid var(--brand)}
+.btn.mini{padding:5px 11px;font-size:12.5px;border-radius:7px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input[type=text],select,textarea{font-family:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);width:100%}
+input[type=text]:focus,select:focus,textarea:focus{outline:2px solid #a5f3fc;border-color:var(--brand)}
+.tagrow{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.tagrow .tg{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12.5px;color:#475569}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:#334155;cursor:pointer;transition:.15s;margin:3px 4px 3px 0}
+.chip:hover{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-d)}
+.chip b{color:var(--brand-d)}
+/* console / pipeline */
+.console{background:#0f1b2d;border:1px solid #1e3a5f;border-radius:12px;padding:14px 16px;font-family:var(--mono);font-size:12.8px;color:#c9d8e8;min-height:120px}
+.console .cline{margin:3px 0;white-space:pre-wrap;word-break:break-all}
+.console .c-ok{color:#4ade80}.console .c-dim{color:#64748b}.console .c-hl{color:#67e8f9}.console .c-warn{color:#fbbf24}
+.cursor{display:inline-block;width:8px;height:14px;background:#67e8f9;animation:blink 1s steps(1) infinite;vertical-align:-2px}
+@keyframes blink{50%{opacity:0}}
+.stage{border:1px solid var(--line);border-radius:11px;background:#fff;margin:9px 0;overflow:hidden;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.st-h{display:flex;align-items:center;gap:9px;padding:9px 13px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:#0f172a}
+.st-h .st-i{width:21px;height:21px;border-radius:50%;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex:none}
+.st-h .st-time{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400}
+.st-b{padding:10px 13px;font-size:13.5px;color:#334155}
+.st-b .kv{font-family:var(--mono);font-size:12.5px}
+.hopchain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0}
+.hopnode{background:var(--brand-soft);border:1px solid #a5f3fc;color:var(--brand-d);border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:700;animation:pop .3s ease}
+.hopnode.ent{background:var(--blue-soft);border-color:#bfdbfe;color:var(--blue)}
+.hopnode.fault{background:var(--red-soft);border-color:#fecaca;color:var(--red)}
+.hopnode.page{background:var(--violet-soft);border-color:#ddd6fe;color:var(--violet)}
+.hopnode.case{background:var(--green-soft);border-color:#a7f3d0;color:var(--green)}
+.hopedge{color:var(--muted);font-size:11.5px;font-family:var(--mono);animation:pop .3s ease}
+.answer{border:1px solid #a7f3d0;background:var(--green-soft);border-radius:12px;padding:15px 17px;margin-top:10px;animation:pop .3s ease}
+.answer h5{font-size:14px;color:#065f46;margin-bottom:6px}
+.answer .atxt{font-size:14px;color:#1f2937}
+.answer .atxt b{color:var(--brand-d)}
+.srcbadge{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #a7f3d0;color:#065f46;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;margin:6px 6px 0 0}
+.srcbadge:hover{background:#d1fae5}
+.srcbadge.sim{border-color:#fcd34d;color:#92400e;background:var(--amber-soft)}
+/* search results */
+.sres{border:1px solid var(--line);border-radius:11px;background:#fff;padding:12px 14px;margin:8px 0;animation:pop .25s ease}
+.sres .srt{font-weight:700;color:#0f172a;font-size:14px}
+.sres .srd{font-size:13px;color:#475569;margin-top:3px}
+.sres mark{background:#fef08a;color:#713f12;border-radius:3px;padding:0 2px}
+.scorebar{height:6px;border-radius:4px;background:var(--panel2);margin-top:8px;overflow:hidden}
+.scorebar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--blue));border-radius:4px}
+.sres .srm{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+/* ingest */
+.doccard{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;cursor:pointer;transition:.16s}
+.doccard:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.doccard.active{border-color:var(--brand);background:var(--brand-soft)}
+.doccard .dt{font-weight:800;font-size:14px;color:#0f172a}
+.doccard .dd{font-size:12px;color:var(--muted);margin-top:3px}
+.chunk{border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:9px;background:#fff;padding:10px 13px;margin:8px 0;font-size:13px;animation:pop .25s ease}
+.chunk .ch-t{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.chunk .ch-ents{margin-top:6px}
+.pipe{display:flex;align-items:stretch;gap:0;margin:14px 0;flex-wrap:wrap}
+.pstep{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;text-align:center;position:relative}
+.pstep .pt{font-weight:800;font-size:13.5px;color:var(--brand-d)}
+.pstep .pd{font-size:11.5px;color:var(--muted);margin-top:3px}
+.pstep .pv{font-size:20px;font-weight:800;color:var(--blue);margin-top:4px;font-variant-numeric:tabular-nums}
+.parrow{display:flex;align-items:center;padding:0 6px;color:var(--brand);font-size:18px}
+/* graph */
+.gwrap{display:grid;grid-template-columns:1fr 300px;gap:16px}
+@media(max-width:900px){.gwrap{grid-template-columns:1fr}}
+.gcanvas{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+#gsvg{width:100%;height:640px;display:block;cursor:grab}
+#gsvg:active{cursor:grabbing}
+.gtool{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12.5px;max-width:calc(100% - 20px)}
+.gtool label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:#475569;white-space:nowrap}
+.gtool select,.gtool input[type=text]{padding:3px 8px;font-size:12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#334155;max-width:150px}
+.gtool select:focus,.gtool input[type=text]:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+.gnode text{user-select:none}
+.gedge{pointer-events:none}
+.gdetail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;align-self:start;position:sticky;top:70px}
+.gdetail .gt{font-size:16px;font-weight:800;color:#0f172a}
+.gdetail .gc{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.nb{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;margin:5px 0;font-size:12.5px;cursor:pointer;background:#fff}
+.nb:hover{border-color:var(--brand);background:var(--brand-soft)}
+.nb .rel{color:var(--muted);font-family:var(--mono);font-size:11px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line);background:var(--panel2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+/* empower */
+.tkt{border:1px solid #fcd34d;background:var(--amber-soft);border-radius:10px;padding:10px 13px;margin:8px 0;font-size:13px}
+.tkt .tkid{font-family:var(--mono);font-weight:700;color:#92400e}
+footer{margin-top:44px;padding:24px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.to-top{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;font-size:18px;z-index:80}
+.to-top.show{opacity:1;pointer-events:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.tab{padding:8px 15px;border:1px solid var(--line);background:var(--panel);border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--muted);transition:.15s}
+.tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tabpane{display:none}.tabpane.show{display:block}
+.qbar{display:flex;gap:9px;margin:10px 0}
+.qbar input{flex:1}
+.num{font-variant-numeric:tabular-nums}
+/* chat */
+.chatwrap{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:12px}
+@media(max-width:960px){.chatwrap{grid-template-columns:1fr}}
+.chatcol{display:flex;flex-direction:column;overflow:hidden}
+.chathead{display:flex;align-items:center;gap:8px;padding:11px 15px;border-bottom:1px solid var(--line);font-weight:800;font-size:14px;background:var(--panel2)}
+.msgs{flex:1;overflow:auto;padding:15px;min-height:430px;max-height:580px;background:#fafcff}
+.msg{display:flex;gap:9px;margin:11px 0;animation:pop .25s ease}
+.msg .av{width:30px;height:30px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800}
+.msg.user{flex-direction:row-reverse}
+.msg .bub{max-width:84%;border-radius:11px;padding:10px 13px;font-size:13.8px;line-height:1.65}
+.msg.user .bub{background:var(--brand);color:#fff}
+.msg.bot .bub{background:#fff;border:1px solid var(--line)}
+.msg.sys{justify-content:center}
+.msg.sys .bub{background:var(--amber-soft);border:1px solid #fcd34d;font-size:12.5px;color:#92400e;max-width:95%}
+.cite{display:inline-flex;align-items:center;gap:3px;background:var(--blue-soft);border:1px solid #bfdbfe;color:var(--blue);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;cursor:pointer;margin:5px 5px 0 0}
+.cite.sim{background:var(--amber-soft);border-color:#fcd34d;color:#92400e}
+.cite:hover{filter:brightness(.96)}
+.citebox{border:1px dashed #bfdbfe;background:var(--panel2);border-radius:8px;padding:9px 11px;margin-top:7px;font-size:12.5px;color:#475569;display:none}
+.citebox.show{display:block}
+.citebox b{color:var(--brand-d)}
+.actrow{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fb{background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 10px;font-size:12px;color:#64748b;cursor:pointer}
+.fb:hover{border-color:var(--brand);color:var(--brand-d)}
+.fb.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-d);font-weight:700}
+.follow{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.follow .chip{font-size:12px;padding:3px 10px}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;border-top:1px solid var(--line);align-items:center}
+.dbgcol{display:flex;flex-direction:column;overflow:hidden}
+#dbg{padding:12px 14px;overflow:auto;max-height:660px;font-size:12.8px;flex:1}
+.dstep{border:1px solid var(--line);border-radius:9px;margin:8px 0;background:#fff;animation:pop .2s ease}
+.dstep .dh{padding:6px 10px;background:var(--panel2);font-weight:700;font-size:12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.dstep .dh .ms{font-family:var(--mono);font-weight:400;color:var(--muted)}
+.dstep .db{padding:8px 10px;color:#334155}
+.recall{display:flex;justify-content:space-between;gap:8px;padding:3.5px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.recall:last-child{border-bottom:none}
+.recall .sc{font-family:var(--mono);color:var(--blue);flex:none}
+.typing{display:inline-flex;gap:4px;padding:4px 2px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--brand);animation:tdot 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,100%{opacity:.25}50%{opacity:1}}
+/* faults */
+.faultrow{border:1px solid var(--line);border-radius:11px;background:#fff;margin:9px 0;overflow:hidden}
+.faultrow .fh{display:flex;gap:10px;align-items:center;padding:11px 14px;cursor:pointer}
+.faultrow .fh:hover{background:var(--panel2)}
+.faultrow .fh .fn{font-weight:700;font-size:14px;color:#0f172a}
+.faultrow .fh .fs{font-size:12px;color:var(--muted)}
+.faultrow .fh .ar{margin-left:auto;color:var(--muted);transition:.2s}
+.faultrow.open .fh .ar{transform:rotate(90deg)}
+.faultrow .fb2{padding:12px 14px;display:none;border-top:1px solid var(--line);font-size:13.5px}
+.faultrow.open .fb2{display:block}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav><div class="nav-in">
+  <div class="brandmark">氢璞创能 <em>·</em> 企业知识与智能服务助手</div>
+  <a href="#kb">知识库</a>
+  <a href="#chat">智能问答</a>
+  <a href="#graph">知识图谱</a>
+  <a href="#faults">故障速查</a>
+</div></nav>
+
+<div class="wrap">
+
+  <!-- ================= 知识库管理 ================= -->
+  <section id="kb" style="padding-top:26px">
+    <div class="eyebrow">Knowledge base</div>
+    <h2>知识库管理</h2>
+    <div class="card" style="padding:6px 12px">
+      <table id="kbTable">
+        <thead><tr><th>文档</th><th>类型</th><th>切片</th><th>抽取实体</th><th>数据级别</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card" style="padding:16px;margin-top:12px;max-height:540px;overflow:auto" id="chunkView">
+      <p class="muted">选择上方文档查看切片与抽取实体。</p>
+    </div>
+  </section>
+
+  <!-- ================= 智能问答 ================= -->
+  <section id="chat">
+    <div class="eyebrow">QA workbench</div>
+    <h2>智能问答</h2>
+    <div class="chatwrap">
+      <div class="card chatcol">
+        <div class="chathead">氢璞智能客服 <span class="pill p-brand">在线</span><span class="small muted" style="margin-left:auto" id="turnStat"></span></div>
+        <div class="msgs" id="msgs"></div>
+        <div class="chiprow" id="askChips"></div>
+        <div class="qbar" style="margin:0;padding:11px 12px;border-top:1px solid var(--line)">
+          <input type="text" id="askInput" placeholder="输入问题，支持多轮追问。如：ST240VIC 电堆的工作温度限值是多少？">
+          <button class="btn" id="askBtn">发送</button>
+        </div>
+      </div>
+      <div class="card dbgcol">
+        <div class="chathead">检索与推理调试</div>
+        <div id="dbg"><p class="muted small">每次提问的查询改写、召回打分、图谱遍历与来源采纳在此输出。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 知识图谱 ================= -->
+  <section id="graph">
+    <div class="eyebrow">Knowledge graph</div>
+    <h2>知识图谱</h2>
+    <div class="gwrap">
+      <div class="gcanvas">
+        <div class="gtool" id="gtool"></div>
+        <svg id="gsvg" viewBox="-600 -470 1200 940"></svg>
+        <div class="legend" id="glegend"></div>
+      </div>
+      <div class="gdetail" id="gdetail">
+        <p class="muted small">点击图中节点查看属性与相邻关系。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 故障速查 ================= -->
+  <section id="faults">
+    <div class="eyebrow">Device manual</div>
+    <h2>设备手册 · 故障速查</h2>
+    <div id="faultList"></div>
+  </section>
+
+  <footer>
+    <div>声明：故障排查步骤与"案例—电堆型号映射"为模拟数据（页面内橙色标注），其余来自主办方资料包真实公开资料；仅用于本次赛事演示。</div>
+  </footer>
+</div>
+<div class="to-top" id="toTop">↑</div>
+<script>
+'use strict';
+/* ============ 工具 ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const now=()=>performance.now();
+function dl(name,text){const b=new Blob([text],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800);}
+
+/* ============ 业务数据（全量内嵌，来源 business_assets/*.json） ============ */
+const COMPANY={id:'nowogen',name:'北京氢璞创能科技有限公司',en:'Beijing Nowogen Technology Co., Ltd.',founded:2010,website:'www.nowogen.com',location:'北京市大兴区国际氢能示范区',
+ nature:['国家高新技术企业','国家专精特新"小巨人"企业','北京市"专精特新"中小企业'],
+ positioning:'燃料电池行业头部企业，专注燃料电池研发、产业化与市场化；国内少数拥有核心材料、自动化工艺、系统集成及批量化交付能力的氢能企业。',
+ facts:{'员工规模':'200+ 人','发明专利':'60+ 项','研发积累':'10+ 年','累计运营里程':'20,000,000+ km','系统集成商/整车厂客户':'20+ 家','产业化基地':'扬州 · 新乡 · 天津 · 德州'},
+ coreTech:['高功率石墨板/碳复合板电堆技术（第六代碳复合板、第三代金属板电堆，2023-03发布）','风冷燃料电池','制氢系统（PEM/AEM）设计','氢璞车辆数据平台 / 运营平台','电堆自动化产线（国内首条自主知识产权电堆自动化产线，MES/PLM/ERP 贯通）'],
+ marketPain:'市场销售、品牌营销人员不足（命题 T01 痛点）；期望 AI 懂企业文化与产品系列，协助市场品牌部门工作。',
+ source:'00_企业资料说明 + 02_氢璞2025宣传册 + www.nowogen.com'};
+
+const SERIES=[
+ {id:'gen4',name:'第四代碳复合板电堆',short:'四代碳板',features:['超薄复合板','易集成、可扩展','高环境适应性','自动化批量生产','低成本、长寿命'],pp:'pg02',fp:'pg01'},
+ {id:'gen5',name:'第五代碳复合板电堆',short:'五代碳板',features:['超薄模压复合板','高功率密度','单堆功率高','自动化批量生产','低成本、长寿命','易集成、可扩展'],pp:'pg04',fp:'pg03'},
+ {id:'gen6',name:'第六代碳复合板电堆',short:'六代碳板',features:['单堆扩展可达540kW','更长工作寿命','高功率密度'],pp:'pg06',fp:'pg05'},
+ {id:'gen7',name:'第七代碳复合板电堆',short:'七代碳板',features:['更长工作寿命','超大输出功率','高氢电转化效率','最大功率可达兆瓦级'],pp:'pg08',fp:'pg07'},
+ {id:'air',name:'阴极封闭式空冷电堆',short:'空冷电堆',features:['高效、环保','闭式阴极空气冷却设计','无需外部冷却泵','适用于无人飞行器、两轮车','适用于通信动力系统','适用于应急电源及小型电站'],pp:'pg10',fp:'pg09'},
+ {id:'metal',name:'金属电堆',short:'金属板电堆',features:['超高功率','高效能','更稳定','低铂载','可拓展','低成本'],pp:'pg12',fp:'pg11'},
+ {id:'e200',name:'E200氢燃料电池系统',short:'E200系统',features:['长寿命','高稳定性','高安全性','高功率'],pp:'pg14',fp:'pg13'},
+ {id:'ocean',name:'船用燃料电池系统',short:'船用系统',features:['船级社CCS认证','高稳定性','高安全性','长寿命'],pp:'pg16',fp:'pg15'},
+ {id:'cesp',name:'撬装式PEM制氢系统',short:'PEM制氢',features:['撬装式集装箱设计便于运输安装','单集装箱2台500Nm³/h或4台250Nm³/h电解槽','氢气纯度≥99.999%','直流电耗低至4.1kWh/Nm³','PLC自动控制、远程监控与多重安全防护'],pp:'pg18',fp:'pg17'}];
+
+const PAGES=[
+ {id:'pg01',page:1,title:'第四代碳复合板电堆 · 产品特性',series:'gen4'},
+ {id:'pg02',page:2,title:'第四代碳复合板电堆 · 产品参数表',series:'gen4'},
+ {id:'pg03',page:3,title:'第五代碳复合板电堆 · 产品特性',series:'gen5'},
+ {id:'pg04',page:4,title:'第五代碳复合板电堆 · 产品参数表',series:'gen5'},
+ {id:'pg05',page:5,title:'第六代碳复合板电堆 · 产品特性',series:'gen6'},
+ {id:'pg06',page:6,title:'第六代碳复合板电堆 · 产品参数表',series:'gen6'},
+ {id:'pg07',page:7,title:'第七代碳复合板电堆 · 产品特性',series:'gen7'},
+ {id:'pg08',page:8,title:'第七代碳复合板电堆 · 产品参数表',series:'gen7'},
+ {id:'pg09',page:9,title:'阴极封闭式空冷电堆 · 产品特性',series:'air'},
+ {id:'pg10',page:10,title:'阴极封闭式空冷电堆 · 产品参数表',series:'air'},
+ {id:'pg11',page:11,title:'金属电堆 · 产品特性',series:'metal'},
+ {id:'pg12',page:12,title:'金属电堆 · 产品参数表',series:'metal'},
+ {id:'pg13',page:13,title:'E200氢燃料电池系统 · 产品特性',series:'e200'},
+ {id:'pg14',page:14,title:'E200氢燃料电池系统 · 产品参数表',series:'e200'},
+ {id:'pg15',page:15,title:'船用燃料电池系统 · 产品特性（CCS认证）',series:'ocean'},
+ {id:'pg16',page:16,title:'船用燃料电池系统 · 产品参数表',series:'ocean'},
+ {id:'pg17',page:17,title:'撬装式PEM制氢系统 · 产品特性',series:'cesp'},
+ {id:'pg18',page:18,title:'撬装式PEM制氢系统 · 产品参数表',series:'cesp'}];
+
+const DEVICES=[
+ {id:'ST35F',series:'gen4',page:'pg02',specs:{'输出功率':'35kW(额定) 40kW(峰值)','工作压力':'≤170 kPa','工作温度':'≤90℃','功率密度':'2.2 kW/L@40kW','设计寿命':'20000h','尺寸':'444*300*138mm','质量':'32.3kg','电压范围':'65-130V','电流范围':'30-540A'}},
+ {id:'ST40F',series:'gen4',page:'pg02',specs:{'输出功率':'40kW(额定) 46kW(峰值)','工作压力':'≤170 kPa','工作温度':'≤90℃','功率密度':'2.18 kW/L@46kW','设计寿命':'20000h','尺寸':'503*300*138mm','质量':'35.7kg','电压范围':'75-150V','电流范围':'30-540A'}},
+ {id:'ST50F',series:'gen4',page:'pg02',specs:{'输出功率':'50kW(额定) 55kW(峰值)','工作压力':'≤170 kPa','工作温度':'≤90℃','功率密度':'2.29 kW/L@55kW','设计寿命':'20000h','尺寸':'588*300*138mm','质量':'41kg','电压范围':'90-180V','电流范围':'30-540A'}},
+ {id:'ST55F',series:'gen4',page:'pg02',specs:{'输出功率':'55kW(额定) 62kW(峰值)','工作压力':'≤170 kPa','工作温度':'≤90℃','功率密度':'2.27 kW/L@62kW','设计寿命':'20000h','尺寸':'646*300*138mm','质量':'44.3kg','电压范围':'100-200V','电流范围':'30-540A'}},
+ {id:'ST70FA',series:'gen4',page:'pg02',specs:{'输出功率':'75kW(额定) 78kW(峰值)','工作压力':'≤170 kPa','工作温度':'≤90℃','功率密度':'3.12 kW/L@78kW','设计寿命':'20000h','尺寸':'641*300*138mm','质量':'41kg','电压范围':'122-244V','电流范围':'30-540A'}},
+ {id:'ST97V',series:'gen5',page:'pg04',specs:{'额定输出功率':'97kW','峰值输出功率':'104.4kW','工作压力':'≤170 kPag','工作温度':'≤90℃','功率密度':'3.9kW/L@104.4kW','设计寿命':'20000h','尺寸':'440*352*170mm','质量':'33.4kg','电压范围':'112-224V','电流范围':'37-740A'}},
+ {id:'ST107V',series:'gen5',page:'pg04',specs:{'额定输出功率':'107.4kW','峰值输出功率':'117kW','工作压力':'≤170 kPag','工作温度':'≤90℃','功率密度':'3.9kW/L@117kW','设计寿命':'20000h','尺寸':'492*352*170mm','质量':'36.9kg','电压范围':'125-250V','电流范围':'37-740A'}},
+ {id:'ST150V',series:'gen5',page:'pg04',specs:{'额定输出功率':'150kW','峰值输出功率':'165kW','工作压力':'≤170 kPag','工作温度':'≤90℃','功率密度':'4.0kW/L@165kW','设计寿命':'20000h','尺寸':'687.5*352*170mm','质量':'48.8kg','电压范围':'175-350V','电流范围':'37-740A'}},
+ {id:'ST240VIC',series:'gen6',page:'pg06',specs:{'输出功率':'240kW@0.65V(额定) 260kW@0.65V(峰值)','工作压力':'≤170 kPa(阳极) ≤155 kPa(阴极)','工作温度':'≤90℃','功率密度':'4.6kW/L@260kW','设计寿命':'30000h','尺寸':'832*427*180mm','质量':'108kg','电压范围':'272-432V','电流范围':'43-978A'}},
+ {id:'ST300VIC',series:'gen6',page:'pg06',specs:{'输出功率':'300kW@0.65V(额定) 340kW@0.65V(峰值)','工作压力':'≤170 kPa(阳极) ≤155 kPa(阴极)','工作温度':'≤90℃','功率密度':'4.6kW/L@340kW','设计寿命':'30000h','尺寸':'960*427*180mm','质量':'120kg','电压范围':'346-550V','电流范围':'43-978A'}},
+ {id:'ST280VID',series:'gen6',page:'pg06',specs:{'输出功率':'280kW@0.65V(额定) 292kW@0.65V(峰值)','工作压力':'≤170 kPag(阳极) ≤150 kPag(阴极)','工作温度':'≤90℃','功率密度':'5.6kW/L@292kW','设计寿命':'30000h','尺寸':'767*463*216mm','质量':'105kg','电压范围':'237-377V','电流范围':'0-1232A'}},
+ {id:'ST490VID',series:'gen6',page:'pg06',specs:{'输出功率':'490kW@0.67V(额定) 510kW@0.67V(峰值)','工作压力':'≤170 kPag(阳极) ≤150 kPag(阴极)','工作温度':'≤90℃','功率密度':'4.9kW/L@510kW','设计寿命':'30000h','尺寸':'1465*463*216mm','质量':'168kg','电压范围':'501-749V','电流范围':'0-978A'}},
+ {id:'ST600VIIA',series:'gen7',page:'pg08',specs:{'高效点功率':'600kW@0.72V','最大功率':'750kW@0.68V(受限于测试台能力上限)','工作压力':'≤170 kPag(阳极) ≤150 kPag(阴极)','工作温度':'≤90℃','堆芯体积功率密度':'4.1kW/L@600kW','设计寿命':'40000h','尺寸':'1280*480*330mm','质量':'≤500kg','电压范围':'394-579V','电流范围':'270-1890A'}},
+ {id:'ST0D4AII',series:'air',page:'pg10',specs:{'电池节数':'16','风扇数量':'1','额定功率':'440W','额定电压':'10.4V','额定电流':'42A','含风扇重量':'1.42kg','含风扇尺寸':'120*117*119mm','电堆运行温度':'干燥环境52℃，潮湿环境55℃','工作压力':'阳极40 kPa','环境温度':'-20~45℃','效率@额定电压':'52.8%'}},
+ {id:'ST0D8AII',series:'air',page:'pg10',specs:{'电池节数':'32','风扇数量':'2','额定功率':'880W','额定电压':'20.8V','额定电流':'42A','含风扇重量':'2.2kg','含风扇尺寸':'120*117*204mm','电堆运行温度':'干燥环境52℃，潮湿环境55℃','工作压力':'阳极40 kPa','环境温度':'-20~45℃','效率@额定电压':'52.8%'}},
+ {id:'ST1D3AII',series:'air',page:'pg10',specs:{'电池节数':'48','风扇数量':'3','额定功率':'1320W','额定电压':'31.2V','额定电流':'42A','含风扇重量':'2.9kg','含风扇尺寸':'120*117*288mm','电堆运行温度':'干燥环境52℃，潮湿环境55℃','工作压力':'阳极40 kPa','环境温度':'-20~45℃','效率@额定电压':'52.8%'}},
+ {id:'ST1D4AII',series:'air',page:'pg10',specs:{'电池节数':'53','风扇数量':'3','额定功率':'1450W','额定电压':'34.45V','额定电流':'42A','含风扇重量':'3kg','含风扇尺寸':'120*117*361mm','电堆运行温度':'干燥环境52℃，潮湿环境55℃','工作压力':'阳极40 kPa','环境温度':'-20~45℃','效率@额定电压':'52.8%'}},
+ {id:'ST1D6AII',series:'air',page:'pg10',specs:{'电池节数':'64','风扇数量':'4','额定功率':'1760W','额定电压':'41.6V','额定电流':'42A','含风扇重量':'3.65kg','含风扇尺寸':'120*117*374mm','电堆运行温度':'干燥环境52℃，潮湿环境55℃','工作压力':'阳极40 kPa','环境温度':'-20~45℃','效率@额定电压':'52.8%'}},
+ {id:'ST2D2AII',series:'air',page:'pg10',specs:{'电池节数':'80','风扇数量':'5','额定功率':'2200W','额定电压':'52V','额定电流':'42A','含风扇重量':'4.3kg','含风扇尺寸':'120*117*459mm','电堆运行温度':'干燥环境52℃，潮湿环境55℃','工作压力':'阳极40 kPa','环境温度':'-20~45℃','效率@额定电压':'52.8%'}},
+ {id:'ST100G2',series:'metal',page:'pg12',specs:{'输出功率':'100kW(额定) 110kW(峰值)','工作压力':'≤150 kPag','工作温度':'≤90℃','功率密度':'5.79kW/L@110kW','设计寿命':'5000h','尺寸':'332*170*337mm','质量':'50kg','电压范围':'130-260V','电流范围':'37-550A'}},
+ {id:'ST200G3',series:'metal',page:'pg12',specs:{'输出功率':'189kW(额定) 206kW(峰值)','工作压力':'≤150 kPag','工作温度':'≤90℃','功率密度':'6.4kW/L@206kW','设计寿命':'5000h','尺寸':'410*410*180mm','质量':'70kg','电压范围':'260-500V','电流范围':'32-699.2A'}},
+ {id:'E200',series:'e200',page:'pg14',specs:{'输出功率':'200kW(额定) 210kW(峰值)','质量':'337.2kg','质量比功率':'597W/kg','额定点效率':'45.54%','防护等级':'IP67','工作电压范围':'450-750V','系统尺寸':'1050*1000*1000mm','寿命':'30000h'}},
+ {id:'OCEAN100',series:'ocean',page:'pg16',specs:{'额定/峰值功率':'100kW / 130kW','输出电压范围':'450-750VDC(可调)','输出电流范围':'0-350A','系统效率':'43-52%','系统尺寸':'1479*1050*1035mm','系统重量':'500kg','常温开机时长':'30 sec','低温开机时长':'≤10 min (>-20℃)'}},
+ {id:'OCEAN200',series:'ocean',page:'pg16',specs:{'额定/峰值功率':'200kW / 264kW','输出电压范围':'450-750VDC(可调)','输出电流范围':'0-700A','系统效率':'45-55%','系统尺寸':'1480*800*1630mm','系统重量':'800kg','常温开机时长':'30 sec','低温开机时长':'≤10 min (>-20℃)'}},
+ {id:'CESP250',series:'cesp',page:'pg18',specs:{'额定产氢量':'250Nm³/h','额定产氧量':'125Nm³/h','氢气产品压力':'3MPag','运行温度':'75℃','负载范围':'10-110%','电解槽功耗':'4.1-4.3kWh/Nm³/h','氢气纯度':'99.999%','热启动时间':'10s','冷启动时间':'7min','设计寿命':'80000h'}},
+ {id:'CESP500',series:'cesp',page:'pg18',specs:{'额定产氢量':'500Nm³/h','额定产氧量':'250Nm³/h','氢气产品压力':'3MPag','运行温度':'75℃','负载范围':'10-110%','电解槽功耗':'4.1-4.3kWh/Nm³/h','氢气纯度':'99.999%','热启动时间':'10s','冷启动时间':'8min','设计寿命':'80000h'}},
+ {id:'CESP1000',series:'cesp',page:'pg18',specs:{'额定产氢量':'1000Nm³/h','额定产氧量':'500Nm³/h','氢气产品压力':'3MPag','运行温度':'75℃','负载范围':'10-110%','电解槽功耗':'4.1-4.3kWh/Nm³/h','氢气纯度':'99.999%','热启动时间':'10s','冷启动时间':'10min','设计寿命':'80000h'}}];
+
+const FAULTS=[
+ {id:'f_temp',zh:'电堆工作温度接近/超过上限',kw:['温度高','温度高限','高温报警','过热','温度超','温度接近上限','功率被限制','降功率'],series:['gen4','gen5','gen6','gen7','metal'],
+  symptom:'上位机报温度高限报警，输出功率被限制。',
+  steps:['核对冷却回路流量与入口温度是否在设计区间，检查水泵与节温阀状态；','检查散热器是否脏堵、风扇启停是否正常，环境温度是否超出工况；','核对负载曲线，避免长时间运行于峰值功率段；','复测温度传感器阻值，排除采样漂移。'],
+  anchor:'产品单页载明该系列工作温度≤90℃（见参数表页），超限即触发降功率保护。',
+  section:'《设备运维手册》第4章 热管理系统 · 4.3 高温报警排查（模拟章节）',sim:true},
+ {id:'f_press',zh:'阳极/阴极压力异常或压差超限',kw:['压力异常','压差','压力超','压力偏高','压力偏低'],series:['gen6','gen7','metal'],
+  symptom:'压力传感器读数越限，或阴阳极压差持续偏大。',
+  steps:['检查氢气供给压力与背压阀开度，确认阳极不超170 kPag；','检查空压机/鼓风机出力与阴极管路泄漏，确认阴极限值（150–155 kPag）；','核对压差联锁设定，膜两侧压差超限应立即降载停机检查；','记录趋势曲线，比对同工况历史数据。'],
+  anchor:'产品单页载明工作压力阳极≤170 kPa(g)、阴极≤150–155 kPa(g)（见参数表页）。',
+  section:'《设备运维手册》第3章 气路系统 · 3.5 压力异常处理（模拟章节）',sim:true},
+ {id:'f_aircool',zh:'空冷电堆风扇异常/电堆运行温度偏高',kw:['风扇','空冷','风扇异响','转速不足'],series:['air'],
+  symptom:'风扇异响、转速不足，电堆温度高于干燥52℃/潮湿55℃运行区间。',
+  steps:['逐台检查风扇供电与接线，测量转速是否达标；','清理风道与电堆表面灰尘，保证闭式阴极冷却风量；','核对环境温度是否在-20~45℃区间，高温环境需降载运行；','检查阳极供气压力（40 kPa）是否稳定。'],
+  anchor:'产品单页载明电堆运行温度干燥52℃/潮湿55℃、环境温度-20~45℃、阳极40 kPa（P10）。',
+  section:'《设备运维手册》第5章 空冷电堆维护 · 5.2 风扇巡检（模拟章节）',sim:true},
+ {id:'f_lowtemp',zh:'低温开机超时/冷启动失败',kw:['低温开机','冷启动','开机超时','启动失败','冬天开机','低温启动'],series:['ocean','e200'],
+  symptom:'环境温度低于0℃时，开机时间超过限值或启动中断。',
+  steps:['确认环境温度是否高于-20℃，超出适用边界应停止冷启动；','检查预热回路、保温伴热是否正常投运；','核对开机时长限值：船用系统低温开机≤10 min（>-20℃）；','检查蓄电池/辅电系统容量是否满足启动序列。'],
+  anchor:'产品单页载明船用系统低温开机时长≤10 min（>-20℃）、常温开机30 sec（P16）。',
+  section:'《设备运维手册》第3章 启停操作 · 3.4 低温启动流程（模拟章节）',sim:true},
+ {id:'f_purity',zh:'PEM制氢氢气纯度低于99.999%',kw:['纯度','纯度下降','氢气不合格','纯度低'],series:['cesp'],
+  symptom:'纯度在线监测低于99.999%，产品氢不合格。',
+  steps:['检查膜电极状态与水质（电导率），确认电解槽运行温度75℃正常；','核对负载范围10-110%，避免长期低负载波动运行；','检查分离框架、干燥与纯化单元阀组动作；','按规程取样送检，校准在线纯度仪表。'],
+  anchor:'产品单页载明氢气纯度99.999%、运行温度75℃、负载10-110%（P18）。',
+  section:'《设备运维手册》第6章 纯度监测与报警（模拟章节）',sim:true},
+ {id:'f_consist',zh:'金属电堆单体电压一致性下降',kw:['单体电压','一致性','单池电压','电压离散'],series:['metal'],
+  symptom:'巡检电压离散度增大，个别单池电压偏低。',
+  steps:['导出单电压数据，定位偏低单池位置与趋势；','核对氢/空气计量比与湿度控制，排除局部缺气；','结合设计寿命5000h评估衰减是否超限，必要时安排返检；','对比峰值/额定功率工况，确认是否过载运行。'],
+  anchor:'产品单页载明金属电堆设计寿命5000h、功率密度5.79–6.4 kW/L（P12）。',
+  section:'《设备运维手册》第7章 电堆健康评估 · 7.2 单压一致性（模拟章节）',sim:true},
+ {id:'f_ip67',zh:'E200系统绝缘/防护异常',kw:['绝缘','防护','IP67','密封','绝缘报警'],series:['e200'],
+  symptom:'绝缘监测报警或壳体密封检查异常。',
+  steps:['检查高压回路绝缘阻值，核对450-750V工作电压区间；','检查壳体密封条与接插件，确认IP67防护完好；','检查冷却液有无渗漏至电气腔体；','复测额定点效率45.54%附近工况，排除传感器误报。'],
+  anchor:'产品单页载明防护等级IP67、工作电压450-750V（P14）。',
+  section:'《设备运维手册》第8章 高压安全 · 8.1 绝缘检测（模拟章节）',sim:true},
+ {id:'f_leak',zh:'氢气泄漏报警',kw:['泄漏','漏氢','氢浓度','泄漏报警'],series:['gen6','ocean','cesp'],
+  symptom:'氢浓度探测器报警，浓度持续上升。',
+  steps:['立即降载停机、切断氢源，启动强制通风；','用检漏仪对管路接头、阀组逐点排查；','核对GB/T 24549、GB/T 29729等安全要求处置；','复漏合格后方可按规程重新开机。'],
+  anchor:'本体图谱关联真实安全标准：GB/T 24549-2020 燃料电池电动汽车 安全要求、GB/T 29729-2022 氢系统安全的基本要求。',
+  section:'《设备运维手册》第9章 氢安全应急处置（模拟章节）',sim:true}];
+
+const SCENARIOS=[
+ {id:'heavy_truck',name:'氢能重卡（干线/城际）',cases:['天津—河北 荣程集团城际运输','北京—天津 京东、宜家城际运输','石家庄—旭阳 旭阳集团城际运输','涉县—武安 华丰集团城际运输','港口/矿区等固定路线（可结合本地绿氢制-储-运-用自治微电网）'],stacks:['ST240VIC','ST300VIC'],simStack:true},
+ {id:'bus',name:'客车/公交',cases:['北京旅游大巴 欧辉客车','扬州公交 亚星客车','市内/城际客运'],stacks:['ST150V','ST240VIC'],simStack:true},
+ {id:'light_truck',name:'轻卡/物流',cases:['河北—廊坊 天津市明信畅达物流','北京—河北城际运输','德州扒鸡运输 东风物流车','佛山城市配送 东风箱式物流车'],stacks:['ST97V','ST107V'],simStack:true},
+ {id:'sanitation',name:'市政环卫',cases:['石家庄 启利通达垃圾运输','多地中标 东风—中联'],stacks:['ST97V','ST107V'],simStack:true},
+ {id:'forklift',name:'叉车',cases:['天津港、燕山石化、广州、佛山等 新氢动力'],stacks:['ST35F','ST50F'],simStack:true},
+ {id:'ship',name:'船舶',cases:['内河3000t级货运船舶','沿海5000–10000t级货运船舶','OCEAN-200 200kW 船舶系统'],stacks:['OCEAN100','OCEAN200'],simStack:false},
+ {id:'rail',name:'轨道交通',cases:['轻轨/高铁离网运行（源荷储维一体化）','氢能市域动车（时速xx km/h 减排测算）'],stacks:['ST300VIC','ST490VID'],simStack:true},
+ {id:'other',name:'其他场景',cases:['氢能两轮车','PEM/AEM 制氢应用','氢能无人机/飞机','氢能固定式发电/热电联供'],stacks:['ST0D8AII','ST1D6AII'],simStack:true}];
+
+const PARTNERS=['荣程集团','京东','宜家','旭阳集团','华丰集团','欧辉客车','亚星客车','天津市明信畅达物流','东风','中联','新氢动力','燕山石化'];
+const HONORS=['国家高新技术企业','国家专精特新"小巨人"企业','北京市"专精特新"中小企业','北京市军民融合重点产品','"高性能大功率燃料电堆制备技术"','国家十四五重点研发专项-氢能驱动典型船舶'];
+const CERTS=['IATF 16949 质量体系认证','船级社 CCS 认证','IRIS/ISO 铁路行业认证（文稿提及）'];
+const PROJECTS=['高能量密度新型稀土储氢材料及应用技术（国家级）','氢能驱动典型船舶关键技术—高性能船用燃料电池动力系统研究（国家级，牵头）','氢能驱动典型船舶关键技术—典型氢能驱动船舶方案与验证（国家级，参与）','水运交通载运装备综合实验与系统试验验证技术（国家级，参与）','中关村国家自主创新示范区应用场景创新培育项目（市级，牵头）','高压高功率密度燃料电池系统产品研发关键核心技术攻关（省级，牵头）','船舶大功率高效高可靠燃料电池系统研发（省级，牵头）','车载用合金储氢燃料电池关键部件及PEM制氢直充桩关键技术研究（省级，参与）','全场景高性能氢能重卡研发（省级，牵头）','高性能、低成本、低寿命低铂燃料电池催化剂及其共性科学问题（省级，参与）'];
+const INDUSTRY=[
+ {id:'ind_fc',name:'燃料电池（行业）',desc:'氢能动力主线：电堆—系统—整车/船/轨应用',layer:2},
+ {id:'ind_pem',name:'PEM电解水制氢',desc:'质子交换膜电解水制氢技术路线，氢璞撬装式系统覆盖 250/500/1000 Nm³/h',layer:2},
+ {id:'ind_station',name:'加氢站',desc:'截至2024年底欧洲在营加氢站约270座（European Hydrogen Observatory 公开数据）',layer:2},
+ {id:'ind_std1',name:'GB/T 24549-2020',desc:'燃料电池电动汽车 安全要求（真实国标，故障处置引用）',layer:2},
+ {id:'ind_std2',name:'GB/T 29729-2022',desc:'氢系统安全的基本要求（真实国标，故障处置引用）',layer:2},
+ {id:'ind_ccs',name:'CCS 中国船级社',desc:'船用产品认证机构，氢璞船用系统获 CCS 认证',layer:2}];
+
+const DOCS=[
+ {id:'d_intro',name:'00_企业资料说明',kind:'企业概况 · 命题说明',level:'真实公开',chunks:[
+   {id:'c_intro_1',title:'公司概况',text:'北京氢璞创能科技有限公司（Beijing Nowogen Technology Co., Ltd.）成立于2010年，位于北京市大兴区国际氢能示范区，是燃料电池行业头部企业，国家高新技术企业、国家专精特新"小巨人"企业。员工200+人，发明专利60+项，累计运营里程超2000万公里，服务20+系统集成商及整车厂，产业化基地覆盖扬州、新乡、天津、德州。'},
+   {id:'c_intro_2',title:'核心技术',text:'高功率石墨板/碳复合板电堆技术（第六代碳复合板、第三代金属板电堆，2023年3月发布）；风冷燃料电池；制氢系统（PEM/AEM）设计；氢璞车辆数据平台/运营平台；国内首条自主知识产权电堆自动化产线，MES/PLM/ERP 贯通。'},
+   {id:'c_intro_3',title:'命题 T01 痛点',text:'市场销售、品牌营销人员不足；期望 AI 懂企业文化与产品系列，读懂设备手册，成为全能客服，协助市场品牌部门工作。'}]},
+ {id:'d_sheet',name:'01_氢璞2025产品单页（18页）',kind:'设备手册类 · 参数真实提取',level:'真实提取',chunks:PAGES.map(p=>({id:'c_'+p.id,title:'P'+p.page+' '+p.title,text:'手册页实体：'+p.title+'。该页属系列「'+(SERIES.find(s=>s.id===p.series)||{}).name+'」，'+(p.title.indexOf('参数表')>0?'承载型号参数表（结构化抽取：型号→参数字段）':'承载产品特性描述（特性要点抽取）。')}))},
+ {id:'d_bro',name:'02_氢璞2025宣传册',kind:'市场资料 · 场景/案例/荣誉',level:'真实公开',chunks:[
+   {id:'c_bro_sc',title:'应用场景与案例',text:'八大应用场景：氢能重卡（荣程集团、京东、宜家、旭阳集团、华丰集团）、客车/公交（欧辉客车、亚星客车）、轻卡/物流（天津市明信畅达物流、东风）、市政环卫（启利通达、东风—中联）、叉车（新氢动力、天津港、燕山石化）、船舶（内河3000t级、沿海5000–10000t级）、轨道交通、其他场景（两轮车/无人机/固定式发电）。'},
+   {id:'c_bro_hn',title:'企业荣誉与认证',text:'国家高新技术企业、国家专精特新"小巨人"企业、北京市"专精特新"中小企业、北京市军民融合重点产品；IATF 16949 质量体系认证、船级社 CCS 认证；牵头或参与国家级/省部级科研项目10项，含国家十四五重点研发专项"氢能驱动典型船舶"。'},
+   {id:'c_bro_sv',title:'服务网络',text:'全国布局维保中心、区域维修站与机动维修队，支撑干线重卡、公交、船舶等场景的售后与远程诊断服务。'}]},
+ {id:'d_manual',name:'设备运维手册（模拟）',kind:'运维细则 · 排查步骤为模拟',level:'模拟（已标注）',chunks:FAULTS.map(f=>({id:'c_'+f.id,title:f.section,text:'故障：'+f.zh+'。现象：'+f.symptom+' 排查步骤'+f.steps.length+'条；真实锚点：'+f.anchor}))}];
+
+/* ============ 图谱构建 ============ */
+const TYPE_META={
+ company:{zh:'公司',color:'#0e7490'},series:{zh:'产品系列',color:'#2563eb'},device:{zh:'设备型号',color:'#7c3aed'},
+ page:{zh:'手册页',color:'#94a3b8'},fault:{zh:'故障',color:'#dc2626'},scenario:{zh:'应用场景',color:'#059669'},
+ case:{zh:'客户案例',color:'#10b981'},partner:{zh:'合作伙伴',color:'#f59e0b'},honor:{zh:'荣誉',color:'#eab308'},
+ cert:{zh:'认证',color:'#ca8a04'},project:{zh:'科研项目',color:'#a16207'},industry:{zh:'行业实体',color:'#64748b'},fact:{zh:'企业事实',color:'#0891b2'}};
+
+const N=[],E=[];const nIdx={},adj={};
+function addN(id,type,name,props,layer){const n={id,type,name,props:props||{},layer:layer||1};N.push(n);nIdx[id]=n;return n;}
+function addE(s,rel,t,layer){E.push({s,rel,t,layer:layer||1});(adj[s]=adj[s]||[]).push({rel,to:t});(adj[t]=adj[t]||[]).push({rel:rel+'⁻',to:s});}
+
+addN('nowogen','company',COMPANY.name,{英文名:COMPANY.en,成立:COMPANY.founded+'年',地址:COMPANY.location,定位:COMPANY.positioning,来源:COMPANY.source});
+Object.entries(COMPANY.facts).forEach(([k,v],i)=>{const id='fact_'+i;addN(id,'fact',k+'：'+v,{指标:k,数值:v,来源:'00_企业资料说明'});addE('nowogen','企业事实',id);});
+COMPANY.coreTech.forEach((t,i)=>{const id='tech_'+i;addN(id,'fact','核心技术·'+t.slice(0,16)+(t.length>16?'…':''),{技术:t,来源:'00_企业资料说明'});addE('nowogen','掌握技术',id);});
+SERIES.forEach(s=>{addN('s_'+s.id,'series',s.name,{特性:s.features.join('、'),参数页:s.pp,特性页:s.fp,来源:'01_产品单页 P'+(PAGES.find(p=>p.id===s.fp)||{}).page});addE('nowogen','产品系列','s_'+s.id);});
+PAGES.forEach(p=>{addN('p_'+p.id,'page','P'+p.page+' '+p.title,{页码:p.page,所属系列:(SERIES.find(s=>s.id===p.series)||{}).name,来源:'01_氢璞2025产品单页'});addE('s_'+p.series,'包含手册页','p_'+p.id);});
+DEVICES.forEach(d=>{addN('d_'+d.id,'device',d.id,{系列:(SERIES.find(s=>s.id===d.series)||{}).name,参数:d.specs,来源:'01_产品单页 P'+(PAGES.find(p=>p.id===d.page)||{}).page});addE('s_'+d.series,'包含型号','d_'+d.id);addE('d_'+d.id,'见','p_'+d.page);});
+FAULTS.forEach(f=>{addN('f_'+f.id,'fault',f.zh,{现象:f.symptom,排查:f.steps,真实锚点:f.anchor,章节:f.section,模拟:f.sim?'是（排查步骤为模拟运维细则）':'否'});f.series.forEach(sid=>addE('f_'+f.id,'影响系列','s_'+sid));});
+SCENARIOS.forEach(sc=>{addN('sc_'+sc.id,'scenario',sc.name,{来源:'02_宣传册 应用场景'});addE('nowogen','应用场景','sc_'+sc.id);
+ sc.cases.forEach((c,i)=>{const cid='case_'+sc.id+'_'+i;addN(cid,'case',c,{场景:sc.name,来源:'02_宣传册',电堆映射:sc.simStack?'模拟推定':'真实'});addE('sc_'+sc.id,'落地案例',cid);
+  const pn=c.match(/(荣程集团|京东|宜家|旭阳集团|华丰集团|欧辉客车|亚星客车|天津市明信畅达物流|东风|中联|新氢动力|燕山石化)/);
+  if(pn)addE(cid,'合作方','pt_'+PARTNERS.indexOf(pn[1]));});
+ sc.stacks.forEach(st=>addE('sc_'+sc.id,'使用型号','d_'+st));});
+PARTNERS.forEach((p,i)=>addN('pt_'+i,'partner',p,{类型:'系统集成商/整车厂/终端客户',来源:'02_宣传册'}));
+HONORS.forEach((h,i)=>{addN('h_'+i,'honor',h,{来源:'02_宣传册 企业荣誉'});addE('nowogen','获得荣誉','h_'+i);});
+CERTS.forEach((c,i)=>{addN('ct_'+i,'cert',c,{来源:'02_宣传册 资质认证'});addE('nowogen','资质认证','ct_'+i);});
+PROJECTS.forEach((p,i)=>{addN('pr_'+i,'project',p,{来源:'02_宣传册 科研项目'});addE('nowogen','承担项目','pr_'+i);});
+INDUSTRY.forEach(x=>addN(x.id,'industry',x.name,{说明:x.desc,来源:'行业公开资料/EHO'},2));
+addE('nowogen','所属赛道','ind_fc',2);addE('s_cesp','技术路线','ind_pem',2);addE('ct_1','认证机构','ind_ccs',2);
+addE('f_leak','处置依据','ind_std1',2);addE('f_leak','处置依据','ind_std2',2);addE('ind_station','配套基础设施','ind_fc',2);
+
+/* ============ 分词与检索（搜） ============ */
+const STOP=new Set(['的','了','是','在','有','和','与','及','或','吗','呢','吧','啊','请问','我们','你们','他们','什么','哪些','怎么','怎样','如何','一下','一个','这个','那个','它','其','之','到','从','对','为','以','于','请','帮我','想','要','会','能','可以','多少','几','个','台','套']);
+function tokenize(s){
+ const out=[];s=String(s||'').toLowerCase();
+ const ids=s.match(/[a-z]{1,3}\d+[a-z]*|\d+[a-z]+|[a-z]{2,}/gi)||[];
+ ids.forEach(w=>{const hit=N.filter(n=>n.name.toLowerCase()===w||n.id.toLowerCase()===w);out.push({t:w,exact:hit.length>0});});
+ const cn=s.replace(/[a-z0-9.\-\/]+/gi,' ');
+ const grams=new Set();
+ for(let L=4;L>=2;L--){for(let i=0;i+L<=cn.length;i++){const g=cn.slice(i,i+L).replace(/\s+/g,'');if(g.length===L&&!STOP.has(g))grams.add(g);}}
+ grams.forEach(g=>out.push({t:g,exact:false}));
+ return out.filter(x=>x.t.length>0);
+}
+function corpusOf(n){
+ let c=n.name+' '+n.type;
+ if(n.type==='device')c+=' '+Object.entries(n.props.参数||{}).map(([k,v])=>k+' '+v).join(' ');
+ if(n.type==='series')c+=' '+(n.props.特性||'');
+ if(n.type==='fault')c+=' '+(n.props.现象||'')+' '+n.props.排查.join(' ')+' '+(n.props.真实锚点||'');
+ if(n.type==='case')c+=' '+(n.props.场景||'');
+ if(n.type==='industry'||n.type==='fact'||n.type==='project'||n.type==='honor'||n.type==='cert')c+=' '+(n.props.说明||n.props.数值||'');
+ return c.toLowerCase();
+}
+function searchKB(q,topN){
+ const toks=tokenize(q);if(!toks.length)return[];
+ const scored=N.map(n=>{
+  const c=corpusOf(n);let score=0;const hits=[];
+  toks.forEach(tk=>{
+   if(n.name.toLowerCase()===tk.t){score+=tk.exact?10:6;hits.push(tk.t);}
+   else if(c.indexOf(tk.t)>=0){score+=tk.exact?5:(tk.t.length>=3?3:1.5);hits.push(tk.t);}});
+  return{n,score,hits:[...new Set(hits)]};}).filter(x=>x.score>0);
+ scored.sort((a,b)=>b.score-a.score);
+ return scored.slice(0,topN||8);
+}
+function markHits(text,hits){let h=esc(text);hits.forEach(k=>{if(!k)return;const re=new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(re,m=>'<mark>'+esc(m)+'</mark>');});return h;}
+
+/* —— 参数解析辅助：字段匹配 / 数值+单位抽取 —— */
+function gramsOf(s){const g=new Set();for(let i=0;i+2<=s.length;i++){const t=s.slice(i,i+2);if(!/\s/.test(t))g.add(t);}return g;}
+function pickSpecKey(q,keys,loose){
+ const qg=gramsOf(q);
+ const cand=keys.map(k=>({k,s:[...gramsOf(k)].filter(x=>qg.has(x)).length}))
+  .filter(x=>x.s>=(loose?1:2)).sort((a,b)=>b.s-a.s);
+ return cand.length?cand[0].k:null;
+}
+function specNumUnit(v){const m=String(v).match(/(\d+(?:\.\d+)?)\s*([a-zA-Z%℃\/°]*)/);return m?{n:parseFloat(m[1]),u:m[2]||''}:null;}
+
+/* ============ 意图识别与问答流水线（推） ============ */
+const INTENTS=[
+ {id:'manual',zh:'设备手册问答',test:q=>/(怎么办|报警|故障|异常|排查|泄漏|漏氢|开机|启动|超时|风扇|纯度|绝缘|压差|温度高|过热|降功率|报.*警)/.test(q)&&!/(对比|区别|选型)/.test(q)},
+ {id:'param',zh:'设备参数查询',test:q=>/(温度|压力|功率|寿命|质量|重量|尺寸|电压|电流|密度|效率|产氢|开机时长|防护等级|参数)/.test(q)},
+ {id:'compare',zh:'产品对比',test:q=>/(对比|区别|哪个好|选型|差别|vs|VS)/.test(q)},
+ {id:'case',zh:'场景案例推理',test:q=>/(案例|客户|场景|应用|落地|谁用|哪些.*用|合作)/.test(q)},
+ {id:'honor',zh:'资质荣誉',test:q=>/(荣誉|资质|认证|专利|专精特新|小巨人|项目|获奖)/.test(q)},
+ {id:'company',zh:'企业概况',test:q=>/(公司|成立|员工|基地|定位|简介|氢璞是|介绍)/.test(q)},
+ {id:'copy',zh:'文案赋能',test:q=>/(文案|宣传|话术|朋友圈|卖点)/.test(q)},
+ {id:'handoff',zh:'转人工',test:q=>/(报价|价格|多少钱|合同|投诉|招标|投标|商务)/.test(q)}];
+
+function recognizeEntities(q){
+ const ql=q.toLowerCase();const found=[];
+ DEVICES.forEach(d=>{if(ql.indexOf(d.id.toLowerCase())>=0)found.push({node:nIdx['d_'+d.id],score:10,via:'型号精确匹配'});});
+ SERIES.forEach(s=>{if(q.indexOf(s.name)>=0||q.indexOf(s.short)>=0)found.push({node:nIdx['s_'+s.id],score:8,via:'系列名匹配'});});
+ FAULTS.forEach(f=>{f.kw.forEach(k=>{if(q.indexOf(k)>=0)found.push({node:nIdx['f_'+f.id],score:9,via:'故障关键词「'+k+'」'});});});
+ const SC_ALIAS={heavy_truck:['重卡','干线','城际'],bus:['客车','公交','大巴'],light_truck:['轻卡','物流','配送'],sanitation:['环卫','垃圾'],forklift:['叉车'],ship:['船舶','船用','内河','沿海','船'],rail:['轨道','轻轨','动车','高铁'],other:['两轮','无人机','制氢','发电','热电联供']};
+ SCENARIOS.forEach(sc=>{const keys=[sc.name,(SC_ALIAS[sc.id]||[])].flat();
+  const hit=keys.find(k=>k&&q.indexOf(k)>=0);
+  if(hit)found.push({node:nIdx['sc_'+sc.id],score:7,via:'场景词「'+hit+'」'});});
+ PARTNERS.forEach((p,i)=>{if(q.indexOf(p)>=0)found.push({node:nIdx['pt_'+i],score:9,via:'伙伴名精确匹配'});});
+ HONORS.forEach((h,i)=>{if(q.indexOf(h.replace(/[""]/g,''))>=0)found.push({node:nIdx['h_'+i],score:9,via:'荣誉名匹配'});});
+ CERTS.forEach((c,i)=>{const key=c.split(' ')[0];if(q.indexOf(c)>=0||q.indexOf(key)>=0||(key==='CCS'&&/ccs/i.test(q)))found.push({node:nIdx['ct_'+i],score:9,via:'认证名匹配'});});
+ INDUSTRY.forEach(x=>{if(q.indexOf(x.name)>=0||(x.id==='ind_station'&&q.indexOf('加氢站')>=0))found.push({node:nIdx[x.id],score:7,via:'行业实体匹配'});});
+ if(q.indexOf('氢璞')>=0||q.indexOf('公司')>=0)found.push({node:nIdx['nowogen'],score:5,via:'公司指称'});
+ const seen=new Set();return found.filter(f=>{if(seen.has(f.node.id))return false;seen.add(f.node.id);return true;}).sort((a,b)=>b.score-a.score);
+}
+
+function bfsPath(startId,testFn,maxDepth){
+ const q=[[startId,[]]];const seen=new Set([startId]);
+ while(q.length){const [cur,path]=q.shift();if(path.length>maxDepth)continue;
+  for(const e of(adj[cur]||[])){if(seen.has(e.to))continue;const np=path.concat([{from:cur,rel:e.rel,to:e.to}]);
+   if(testFn(nIdx[e.to],e))return np;seen.add(e.to);q.push([e.to,np]);}}
+ return null;
+}
+function hopsHTML(path){
+ if(!path||!path.length)return'<p class="muted small">（单实体直答，无需遍历）</p>';
+ const nm=id=>(nIdx[id]||{name:id}).name;
+ let h='<div class="hopchain"><span class="hopnode">'+esc(nm(path[0].from))+'</span>';
+ path.forEach(p=>{const n=nIdx[p.to]||{type:''};const cls=n.type==='fault'?'fault':(n.type==='page'?'page':(n.type==='case'?'case':'ent'));
+  h+='<span class="hopedge">—'+esc(p.rel)+'→</span><span class="hopnode '+cls+'">'+esc(nm(p.to))+'</span>';});
+ return h+'</div>';
+}
+
+const TICKETS=[];let tkSeq=1;
+function addTicket(q,reason){const id='TK-2026'+String(tkSeq++).padStart(4,'0');TICKETS.push({id,q,reason,time:new Date().toLocaleTimeString('zh-CN')});return id;}
+
+/* —— 问答主引擎：返回 {answer,srcs,sim,hops,intent,handoff} —— */
+function answerQuestion(q,intentId){
+ const intent=(INTENTS.find(i=>i.id===intentId)||INTENTS.find(i=>i.test(q))||{id:'search',zh:'兜底检索'}).id;
+ const ents=recognizeEntities(q);
+ const res={intent,hops:[],srcs:[],sim:false,handoff:false};
+ const dev=ents.find(e=>e.node.type==='device');
+ const ser=ents.find(e=>e.node.type==='series');
+ const flt=ents.find(e=>e.node.type==='fault');
+ let scn=ents.find(e=>e.node.type==='scenario');
+ const prt=ents.find(e=>e.node.type==='partner');
+ if(intent==='manual'&&!flt&&(dev||ser))res.intent='param';
+ if(intent==='param'&&!dev&&!ser&&flt)res.intent='manual';
+ const intentF=res.intent;
+ /* 伙伴→场景 桥接：问参数但未提场景名时，经案例反查所在场景 */
+ if(intentF==='param'&&prt&&!scn){const p=bfsPath(prt.node.id,n=>n.type==='scenario',5);
+  if(p){scn={node:nIdx[p[p.length-1].to]};res.prtBridge=prt.node.name;}}
+
+ if(intentF==='handoff'){
+  res.answer='该问题涉及<b>报价/合同/商务条款</b>，超出知识库授权范围。已按「人机协同」规则生成转人工工单，由市场/商务同事跟进（见"市场赋能 · 转人工工单"）。';
+  res.handoff=true;addTicket(q,'商务类问题，引擎主动转人工');res.srcs=[{t:'服务规则',d:'知识库边界定义：报价/合同/投诉 → 转人工',sim:false}];return res;}
+
+ if(intentF==='manual'&&flt){
+  const f=flt.node.props;const affected=flt.node;
+  const path=bfsPath(affected.id,n=>n.type==='series',4);
+  res.hops=[{label:'实体识别',path:[{from:affected.id,rel:'命中故障',to:affected.id}]},
+           {label:'关系遍历（故障→影响系列）',path:path||[]}];
+  let devLine='';
+  if(dev){devLine='结合您提到的型号 <b>'+esc(dev.node.name)+'</b>（'+esc(dev.node.props.系列)+'）：该型号参数见 <b>'+esc(dev.node.props.来源)+'</b>。<br>';}
+  res.answer='<b>故障判定：</b>'+esc(flt.node.name)+'。<b>现象：</b>'+esc(f.现象)+'<br>'+devLine+
+   '<b>排查步骤（先安全、再远程、后现场）：</b><br>'+f.排查.map((s,i)=>'①②③④⑤'[i]+' '+esc(s)).join('<br>')+
+   '<br><b>真实锚点：</b>'+esc(f.真实锚点)+'<br><b>安全提示：</b>涉及氢气/高压操作请优先执行安全规程，无法远程恢复时转现场服务。';
+  res.sim=true;
+  res.srcs=[{t:f.章节,d:'排查步骤为模拟运维细则',sim:true,doc:'d_manual',cid:'c_'+flt.node.id},
+            {t:dev?dev.node.props.来源:'01_产品单页 参数表',d:f.真实锚点,sim:false,doc:'d_sheet',cid:dev?'c_'+DEVICES.find(x=>x.id===dev.node.name).page:null}];
+  return res;}
+
+ /* 型号归属系列 + 该系列常见故障（参数×运维交叉） */
+ if(intentF==='param'&&dev&&/故障|易发|常见问题|容易出/.test(q)){
+  const d=dev.node;const dmeta=DEVICES.find(x=>x.id===d.name);
+  const s=SERIES.find(x=>x.id===dmeta.series);
+  const flts=FAULTS.filter(f=>f.series.indexOf(dmeta.series)>=0);
+  res.hops=[{label:'实体识别（型号→所属系列）',path:[{from:d.id,rel:'属于',to:'s_'+dmeta.series}]},
+            {label:'反向遍历（故障→影响系列）',path:flts.map(f=>({from:'f_'+f.id,rel:'影响系列',to:'s_'+dmeta.series}))}];
+  res.answer='<b>'+esc(d.name)+'</b> 属于 <b>'+esc(s.name)+'</b>（参数见 01_产品单页 P'+(PAGES.find(p=>p.id===dmeta.page)||{}).page+'）。该系列在知识库中登记故障 '+flts.length+' 类：<br>'+
+   flts.map((f,i)=>(i+1)+'. <b>'+esc(f.zh)+'</b>——'+esc(f.symptom)).join('<br>')+
+   '<br>追问任一故障可获取排查步骤（如"温度高报警怎么办"）。';
+  res.sim=true;
+  res.srcs=[{t:d.props.来源,d:'型号-系列归属真实',sim:false,doc:'d_sheet',cid:'c_'+dmeta.page},
+            {t:'设备运维手册（模拟）',d:'故障条目为模拟运维细则，锚点参数真实',sim:true,doc:'d_manual'}];
+  return res;
+ }
+
+ /* 参数差值计算（双型号交叉查询） */
+ const devsAll=ents.filter(e=>e.node.type==='device');
+ if(intentF==='param'&&devsAll.length>=2&&/差多少|相差|差几|差距|差/.test(q)){
+  const a=devsAll[0].node,b=devsAll[1].node;
+  const keys=[...new Set([...Object.keys(a.props.参数),...Object.keys(b.props.参数)])];
+  const k=pickSpecKey(q,keys)||pickSpecKey(q,keys,true);
+  const va=k&&a.props.参数[k]&&specNumUnit(a.props.参数[k]);
+  const vb=k&&b.props.参数[k]&&specNumUnit(b.props.参数[k]);
+  if(k&&va&&vb){
+   const diff=Math.round(Math.abs(va.n-vb.n)*1000)/1000;
+   const hi=va.n>=vb.n?a:b;
+   res.hops=[{label:'双实体识别',path:[{from:a.id,rel:'型号精确匹配',to:a.id},{from:b.id,rel:'型号精确匹配',to:b.id}]},
+             {label:'参数读取与差值计算（'+k+'）',path:[{from:a.id,rel:k,to:'p_'+DEVICES.find(x=>x.id===a.name).page},{from:b.id,rel:k,to:'p_'+DEVICES.find(x=>x.id===b.name).page}]}];
+   res.answer='<b>'+esc(a.name)+'</b> '+esc(k)+' = '+esc(a.props.参数[k])+'；<b>'+esc(b.name)+'</b> '+esc(k)+' = '+esc(b.props.参数[k])+'。<br>差值：<b>'+diff+' '+(va.u||'')+'</b>（'+esc(hi.name)+' 更高）。<br>约束校验：两型号参数均取自产品单页参数表，可直接用于选型核对。';
+   res.srcs=[{t:a.props.来源,d:'参数表逐页提取',sim:false,doc:'d_sheet',cid:'c_'+DEVICES.find(x=>x.id===a.name).page},
+             {t:b.props.来源,d:'参数表逐页提取',sim:false,doc:'d_sheet',cid:'c_'+DEVICES.find(x=>x.id===b.name).page}];
+   return res;}
+ }
+
+ if(intentF==='param'&&dev){
+  const d=dev.node;const specs=d.props.参数;
+  const keys=Object.keys(specs);
+  const grams=s=>{const g=new Set();for(let i=0;i+2<=s.length;i++){const t=s.slice(i,i+2);if(!/\s/.test(t))g.add(t);}return g;};
+  const qg=grams(q);
+  const wanted=keys.map(k=>({k,s:[...grams(k)].filter(x=>qg.has(x)).length})).filter(x=>x.s>=2).sort((a,b)=>b.s-a.s).map(x=>x.k).slice(0,4);
+  const pick=wanted.length?wanted:keys.slice(0,4);
+  res.hops=[{label:'实体识别',path:[{from:d.id,rel:'型号精确匹配',to:d.id}]},
+            {label:'参数读取（型号→参数表→手册页）',path:[{from:d.id,rel:'见',to:'p_'+DEVICES.find(x=>x.id===d.name).page}]}];
+  res.answer='<b>'+esc(d.name)+'</b>（'+esc(d.props.系列)+'）'+pick.map(k=>'：<b>'+esc(k)+'</b> = '+esc(specs[k])).join('；')+
+   (wanted.length?'':'（未指定具体参数，展示关键字段；可追问具体指标）')+'。<br>约束校验：以上限值来自产品单页参数表，运行中越限即触发保护（如温度≤90℃降功率）。';
+  res.srcs=[{t:d.props.来源,d:'参数表逐页提取',sim:false,doc:'d_sheet',cid:'c_'+DEVICES.find(x=>x.id===d.name).page}];return res;}
+
+ if(intentF==='param'&&ser){
+  const sid=ser.node.id.replace('s_','');
+  const devs=DEVICES.filter(d=>d.series===sid);
+  /* 系列内极值比较（最大/最小） */
+  if(/最大|最高|最长|最小|最低|最短/.test(q)){
+   const skeys=[...new Set(devs.flatMap(d=>Object.keys(d.specs)))];
+   const k=pickSpecKey(q,skeys)||pickSpecKey(q,skeys,true);
+   if(k){
+    const dir=/最大|最高|最长/.test(q)?1:-1;
+    const ranked=devs.map(d=>({d,v:specNumUnit(d.specs[k])})).filter(x=>x.v).sort((x,y)=>dir===1?y.v.n-x.v.n:x.v.n-y.v.n);
+    if(ranked.length){
+     const top=ranked[0];
+     const tops=ranked.filter(r=>r.v.n===top.v.n);
+     res.hops=[{label:'关系遍历（系列→全部型号）',path:devs.map(d=>({from:ser.node.id,rel:'包含型号',to:'d_'+d.id}))},
+               {label:'参数比较（'+k+' 取'+(dir===1?'最大':'最小')+'）',path:[{from:'d_'+top.d.id,rel:k,to:'p_'+top.d.page}]}];
+     const head=tops.length>1
+      ?'<b>'+esc(ser.node.name)+'</b> 的 '+esc(k)+' '+(dir===1?'最大':'最小')+'值为 <b>'+esc(top.d.specs[k])+'</b>，并列型号：'+tops.map(r=>esc(r.d.id)).join('、')
+      :'<b>'+esc(ser.node.name)+'</b> 中 <b>'+esc(k)+(dir===1?'最大':'最小')+'</b>的型号是 <b>'+top.d.id+'</b>：'+esc(k)+' = '+esc(top.d.specs[k]);
+     res.answer=head+'。<br>系列内排序：'+ranked.map(r=>esc(r.d.id)+'（'+r.v.n+(r.v.u||'')+'）').join('，')+'。<br>来源：01_产品单页 P'+(PAGES.find(p=>p.id===top.d.page)||{}).page+'。';
+     res.srcs=[{t:'01_产品单页 '+esc(ser.node.name)+' 参数表',d:'全型号参数比较',sim:false,doc:'d_sheet',cid:'c_'+top.d.page}];
+     return res;}}
+  }
+  /* 系列级参数直读（问系列某项指标时，直接给值） */
+  const skeys2=[...new Set(devs.flatMap(d=>Object.keys(d.specs)))];
+  const k2=pickSpecKey(q,skeys2);
+  if(k2){
+   const vals=[...new Set(devs.map(d=>d.specs[k2]).filter(Boolean))];
+   if(vals.length){
+    let hl='';
+    const envM=/潮湿/.test(q)?String(vals[0]).match(/潮湿环境\s*[\d.]+℃?/):(/干燥/.test(q)?String(vals[0]).match(/干燥环境\s*[\d.]+℃?/):null);
+    if(envM)hl='，即 <b>'+esc(envM[0])+'</b>';
+    res.hops=[{label:'关系遍历（系列→型号→参数字段）',path:devs.slice(0,3).map(d=>({from:ser.node.id,rel:'包含型号',to:'d_'+d.id}))}];
+    res.answer='<b>'+esc(ser.node.name)+'</b> 的<b>'+esc(k2)+'</b>：'+vals.map(esc).join('；')+hl+(vals.length===1?'（该系列 '+devs.length+' 个型号一致）':'')+'。<br>来源：01_产品单页 P'+(PAGES.find(p=>p.id===ser.node.props.参数页)||{}).page+'。';
+    res.srcs=[{t:'01_产品单页 '+esc(ser.node.name)+' 参数表',d:'系列级参数',sim:false,doc:'d_sheet',cid:'c_'+ser.node.props.参数页}];
+    return res;}
+  }
+  /* 系列概览 */
+  res.hops=[{label:'关系遍历（系列→型号）',path:devs.slice(0,3).map(d=>({from:ser.node.id,rel:'包含型号',to:'d_'+d.id}))}];
+  res.answer='<b>'+esc(ser.node.name)+'</b> 共 '+devs.length+' 个型号：'+devs.map(d=>d.id).join('、')+'。<br>特性：'+esc(ser.node.props.特性)+'。<br>可继续追问具体型号的参数（如"ST240VIC 工作温度"）。';
+  res.srcs=[{t:'01_产品单页 '+esc(ser.node.name),d:'系列特性页+参数表页',sim:false}];return res;}
+
+ /* 场景→推荐电堆→系列/参数/手册页（跨「宣传册↔产品单页」两份资料） */
+ if(intentF==='param'&&scn){
+  const sc=SCENARIOS.find(s=>'sc_'+s.id===scn.node.id);
+  const stacks=sc.stacks.map(id=>DEVICES.find(d=>d.id===id)).filter(Boolean);
+  if(stacks.length){
+   const sers=[...new Set(stacks.map(d=>d.series))].map(id=>SERIES.find(s=>s.id===id));
+   const pageIds=[...new Set(stacks.map(d=>d.page))];
+   const skeys3=[...new Set(stacks.flatMap(d=>Object.keys(d.specs)))];
+   const k3=pickSpecKey(q,skeys3);
+   res.hops=[{label:'实体识别'+(res.prtBridge?'（经伙伴「'+res.prtBridge+'」案例反查场景）':''),path:[{from:scn.node.id,rel:'场景匹配',to:scn.node.id}]},
+             {label:'正向遍历（场景→推荐型号→手册页）',path:stacks.map(d=>({from:scn.node.id,rel:'使用型号',to:'d_'+d.id})).concat(pageIds.map(pid=>({from:'d_'+stacks[0].id,rel:'见',to:'p_'+pid})))}];
+   let specLine='';
+   if(k3){const vals=[...new Set(stacks.map(d=>d.specs[k3]).filter(Boolean))];if(vals.length)specLine='<br><b>'+esc(k3)+'</b>：'+vals.map(esc).join('；')+'。';}
+   res.answer='<b>'+esc(scn.node.name)+'</b> 场景推荐电堆：'+stacks.map(d=>esc(d.id)).join('、')+'，属系列：'+sers.map(s=>esc(s.name)).join('、')+(sc.simStack?'（型号映射为合理推定，已标注模拟）':'')+specLine+
+    '<br>参数所在手册页：'+pageIds.map(pid=>'P'+(PAGES.find(p=>p.id===pid)||{}).page+' '+esc((PAGES.find(p=>p.id===pid)||{}).title)).join('；')+'。';
+   res.sim=sc.simStack;
+   res.srcs=[{t:'02_宣传册 应用场景章节',d:'场景与案例真实；电堆映射'+(sc.simStack?'为模拟推定':'真实'),sim:sc.simStack,doc:'d_bro',cid:'c_bro_sc'}].concat(
+    pageIds.map(pid=>({t:'01_产品单页 P'+(PAGES.find(p=>p.id===pid)||{}).page,d:'参数表',sim:false,doc:'d_sheet',cid:'c_'+pid})));
+   return res;}
+ }
+
+ /* 条件反查：按参数值找型号；全库极值 */
+ if(intentF==='param'&&!dev&&!ser&&!scn){
+  const allKeys=[...new Set(DEVICES.flatMap(d=>Object.keys(d.specs)))];
+  const nm=q.match(/(\d+(?:\.\d+)?)\s*(h|小时|kw|kpa|kg|℃|v|a|nm³|w\/kg)/i);
+  const k4=nm&&pickSpecKey(q,allKeys);
+  if(nm&&k4){
+   const hits=DEVICES.filter(d=>d.specs[k4]&&String(d.specs[k4]).indexOf(nm[1])>=0);
+   if(hits.length){
+    const bySer={};hits.forEach(d=>{(bySer[d.series]=bySer[d.series]||[]).push(d);});
+    res.hops=[{label:'条件解析（'+k4+' = '+nm[1]+nm[2]+'）',path:[{from:'query',rel:'参数条件',to:'d_'+hits[0].id}]},
+              {label:'全库扫描（'+DEVICES.length+' 个型号）',path:hits.map(d=>({from:'query',rel:'命中',to:'d_'+d.id}))}];
+    res.answer='满足「<b>'+esc(k4)+'</b> = '+esc(nm[1])+esc(nm[2])+'」的型号共 '+hits.length+' 个：<br>'+
+     Object.entries(bySer).map(([sdx,ds])=>{const s=SERIES.find(x=>x.id===sdx);return '· '+ds.map(d=>esc(d.id)).join('、')+'（'+esc(s.name)+'，P'+(PAGES.find(p=>p.id===ds[0].page)||{}).page+'）';}).join('<br>')+'。';
+    res.srcs=[{t:'01_产品单页 各系列参数表',d:'按参数值反查型号',sim:false,doc:'d_sheet'}];
+    return res;}}
+  if(/最大|最高|最长|最小|最低|最短/.test(q)){
+   const k5=pickSpecKey(q,allKeys)||pickSpecKey(q,allKeys,true);
+   if(k5){
+    const dir=/最大|最高|最长/.test(q)?1:-1;
+    const ranked=DEVICES.map(d=>({d,v:specNumUnit(d.specs[k5])})).filter(x=>x.v).sort((x,y)=>dir===1?y.v.n-x.v.n:x.v.n-y.v.n);
+    if(ranked.length){
+     const top=ranked[0];const s=SERIES.find(x=>x.id===top.d.series);
+     const tops=ranked.filter(r=>r.v.n===top.v.n);
+     res.hops=[{label:'条件解析（全库 '+k5+' 取'+(dir===1?'最大':'最小')+'）',path:[{from:'query',rel:'参数条件',to:'d_'+top.d.id}]},
+               {label:'全库扫描（'+DEVICES.length+' 个型号）',path:ranked.slice(0,3).map(r=>({from:'query',rel:'命中',to:'d_'+r.d.id}))}];
+     res.answer='全库 '+esc(k5)+(dir===1?'最大':'最小')+'值为 <b>'+esc(top.d.specs[k5])+'</b>，'+(tops.length>1?'并列型号 '+tops.length+' 个：'+tops.map(r=>esc(r.d.id)).join('、'):'型号是 <b>'+top.d.id+'</b>')+'（'+esc(s.name)+'）。<br>前三名：'+ranked.slice(0,3).map(r=>esc(r.d.id)+'（'+r.v.n+(r.v.u||'')+'）').join('，')+'。';
+     res.srcs=[{t:'01_产品单页 各系列参数表',d:'全库参数比较',sim:false,doc:'d_sheet'}];
+     return res;}}
+  }
+ }
+
+ if(intentF==='compare'){
+  const devs=ents.filter(e=>e.node.type==='device');
+  const a=devs[0],b=devs[1];
+  if(a&&b){res.hops=[{label:'双实体识别',path:[{from:a.node.id,rel:'对比',to:b.node.id}]}];
+   const keys=[...new Set([...Object.keys(a.node.props.参数),...Object.keys(b.node.props.参数)])];
+   res.answer='<b>'+esc(a.node.name)+' vs '+esc(b.node.name)+'</b>：<br>'+keys.slice(0,7).map(k=>esc(k)+'：'+esc(a.node.props.参数[k]||'—')+' ｜ '+esc(b.node.props.参数[k]||'—')).join('<br>')+
+    '<br>（完整对比表可在"市场赋能"页导出 .md）';
+   res.srcs=[{t:a.node.props.来源,d:'参数真实提取',sim:false},{t:b.node.props.来源,d:'参数真实提取',sim:false}];return res;}
+  res.answer='请给出两个具体型号进行对比（如 ST240VIC 和 ST300VIC），或使用"市场赋能"页的对比工具。';res.srcs=[];return res;}
+
+ if(intentF==='case'){
+  const seeds=[];
+  if(scn)seeds.push(scn.node);if(prt)seeds.push(prt.node);
+  if(!seeds.length&&ents.length)seeds.push(ents[0].node);
+  if(prt&&!scn){
+   const path=bfsPath(prt.node.id,n=>n.type==='scenario',5);
+   const cases=N.filter(n=>n.type==='case'&&(adj[n.id]||[]).some(e=>e.to.startsWith('pt_')&&nIdx[e.to]&&nIdx[e.to].name===prt.node.name));
+   res.hops=[{label:'实体识别',path:[{from:prt.node.id,rel:'伙伴精确匹配',to:prt.node.id}]},
+             {label:'反向遍历（案例→合作方→场景）',path:(path||[]).slice(0,4)}];
+   res.answer='与 <b>'+esc(prt.node.name)+'</b> 相关的落地案例：'+(cases.length?cases.map(c=>esc(c.name)+'（'+esc(c.props.场景)+'）').join('；'):'宣传册未单列该伙伴的独立案例条目，建议查阅宣传册原文或转市场同事')+
+    '。<br>多跳路径：伙伴 ←合作方— 案例 ←落地案例— 场景 ←应用场景— 氢璞。';
+   res.srcs=[{t:'02_宣传册 应用场景章节',d:'案例真实；所用电堆型号为模拟推定',sim:true}];return res;}
+  if(scn){
+   const sc=scn.node;const cs=N.filter(n=>n.type==='case'&&n.props.场景===sc.name);
+   const stacks=(adj[sc.id]||[]).filter(e=>e.rel==='使用型号').map(e=>nIdx[e.to].name);
+   const ptn=[...new Set(cs.flatMap(c=>(adj[c.id]||[]).filter(e=>e.rel==='合作方').map(e=>nIdx[e.to].name)))];
+   res.hops=[{label:'实体识别',path:[{from:sc.id,rel:'场景匹配',to:sc.id}]},
+             {label:'正向遍历（场景→案例→伙伴 / 场景→型号）',path:cs.slice(0,3).map(c=>({from:sc.id,rel:'落地案例',to:c.id})).concat(stacks.map(s=>({from:sc.id,rel:'使用型号',to:'d_'+s})))}];
+   const scMeta=SCENARIOS.find(s=>'sc_'+s.id===sc.id)||{simStack:true};
+   res.answer='<b>'+esc(sc.name)+'</b>：案例 '+cs.length+' 条——'+cs.map(c=>esc(c.name)).join('；')+'。<br>涉及伙伴：'+(ptn.length?ptn.join('、'):'—')+'。<br>推荐电堆：'+stacks.join('、')+
+    (scMeta.simStack?'（型号映射为合理推定，已标注模拟）':'')+'。';
+   res.sim=scMeta.simStack;
+   res.srcs=[{t:'02_宣传册 应用场景章节',d:'案例真实；电堆映射'+(scMeta.simStack?'为模拟推定':'真实（OCEAN系列）'),sim:scMeta.simStack,doc:'d_bro',cid:'c_bro_sc'}];return res;}
+  const all=SCENARIOS.map(s=>s.name).join('、');
+  res.answer='请指定场景（'+all+'）或伙伴名称，例如"重卡场景有哪些案例？涉及哪些伙伴？"。';res.srcs=[];return res;}
+
+ if(intentF==='honor'){
+  res.hops=[{label:'关系遍历（公司→荣誉/认证/项目）',path:HONORS.slice(0,3).map((_,i)=>({from:'nowogen',rel:'获得荣誉',to:'h_'+i}))}];
+  res.answer='氢璞资质体系：<b>荣誉</b> '+HONORS.length+' 项（'+HONORS.slice(0,3).join('、')+' 等）；<b>认证</b>：'+CERTS.join('、')+'；<b>科研项目</b> '+PROJECTS.length+' 项（国家级牵头：船用燃料电池动力系统等）。';
+  res.srcs=[{t:'02_宣传册 企业荣誉/专利/项目',d:'真实公开资料',sim:false,doc:'d_bro',cid:'c_bro_hn'}];return res;}
+
+ if(intentF==='company'){
+  res.hops=[{label:'实体识别',path:[{from:'nowogen',rel:'公司指称',to:'nowogen'}]}];
+  res.answer='<b>'+COMPANY.name+'</b>：成立于 '+COMPANY.founded+' 年，'+esc(COMPANY.positioning)+'<br>关键事实：'+Object.entries(COMPANY.facts).map(([k,v])=>esc(k)+' '+esc(v)).join('；')+'。';
+  res.srcs=[{t:'00_企业资料说明',d:'真实公开资料',sim:false,doc:'d_intro',cid:'c_intro_1'}];return res;}
+
+ if(intentF==='copy'){
+  res.answer='文案生成请前往"市场赋能"页：选择场景与语气后一键生成（宣传文案模板基于宣传册真实语料改写）。';
+  res.srcs=[{t:'02_宣传册',d:'文案语料来源',sim:false}];return res;}
+
+ /* 兜底：检索打分 */
+ const sr=searchKB(q,5);
+ if(sr.length){res.intent='search';
+  res.hops=[{label:'兜底检索（分词命中打分）',path:sr.slice(0,3).map(x=>({from:'query',rel:'命中 score='+x.score,to:x.n.id}))}];
+  const top=sr[0].n;let extra='';
+  if(top.props.说明)extra='<br>条目内容：'+esc(top.props.说明);
+  if(top.props.数值)extra+='<br>'+esc(top.props.指标||'指标')+'：'+esc(top.props.数值);
+  res.answer='未命中结构化意图，转入<b>检索模式</b>，最相关的知识条目：<br>'+sr.slice(0,3).map(x=>'· <b>'+esc(x.n.name)+'</b>（score '+x.score+'）').join('<br>')+extra+'。<br>可换更具体的问法，如带上型号/场景/伙伴名。';
+  res.srcs=sr.slice(0,2).map(x=>({t:x.n.name,d:'检索命中',sim:!!(x.n.props.模拟==='是（排查步骤为模拟运维细则）'||x.n.props.电堆映射==='模拟推定')}));
+  return res;}
+ res.answer='知识库中未找到相关内容。已生成转人工工单，由人工客服跟进。';res.handoff=true;addTicket(q,'检索无命中，转人工');
+ res.srcs=[];return res;
+}
+
+
+/* ============ UI 层：知识库产品形态 ============ */
+
+/* ---- 切片原文（供引用展开） ---- */
+function getChunkText(docId,cid){
+ if(!docId||!cid)return null;
+ const doc=DOCS.find(d=>d.id===docId);if(!doc)return null;
+ const ch=doc.chunks.find(c=>c.id===cid);if(!ch)return null;
+ if(docId==='d_sheet'&&cid.indexOf('c_pg')===0){
+  const pid=cid.slice(2);const pg=PAGES.find(p=>p.id===pid);if(!pg)return ch.text;
+  const s=SERIES.find(x=>x.id===pg.series);
+  const devs=DEVICES.filter(d=>d.page===pid);
+  if(devs.length)return '《01_氢璞2025产品单页》P'+pg.page+' '+pg.title+'\n'+devs.map(d=>d.id+'：'+Object.entries(d.specs).map(([k,v])=>k+' '+v).join('；')).join('\n');
+  return '《01_氢璞2025产品单页》P'+pg.page+' '+pg.title+'\n'+s.name+' 产品特性：'+s.features.join('、');}
+ if(docId==='d_manual'){const f=FAULTS.find(x=>'c_'+x.id===cid);
+  if(f)return f.section+'\n现象：'+f.symptom+'\n排查：'+f.steps.join(' ')+'\n真实锚点：'+f.anchor;}
+ return ch.title+'\n'+ch.text;
+}
+function chunkEnts(docId,ch){
+ if(docId==='d_intro'){
+  if(ch.id==='c_intro_1')return ['nowogen'].concat(N.filter(n=>n.id.startsWith('fact_')).map(n=>n.id));
+  if(ch.id==='c_intro_2')return N.filter(n=>n.id.startsWith('tech_')).map(n=>n.id);
+  return ['nowogen'];}
+ if(docId==='d_sheet'){
+  const pid=ch.id.slice(2);const pg=PAGES.find(p=>p.id===pid);if(!pg)return[];
+  return ['p_'+pid,'s_'+pg.series].concat(DEVICES.filter(d=>d.page===pid).map(d=>'d_'+d.id));}
+ if(docId==='d_bro'){
+  if(ch.id==='c_bro_sc')return N.filter(n=>n.type==='scenario').map(n=>n.id).concat(['pt_0','pt_1','pt_2']);
+  if(ch.id==='c_bro_hn')return N.filter(n=>n.type==='honor'||n.type==='cert').map(n=>n.id);
+  return ['nowogen'];}
+ if(docId==='d_manual'){
+  const f=FAULTS.find(x=>'c_'+x.id===ch.id);if(!f)return[];
+  return ['f_'+f.id].concat(f.series.map(s=>'s_'+s));}
+ return[];
+}
+
+/* ---- 知识库管理 ---- */
+function renderKB(){
+ const tb=document.querySelector('#kbTable tbody');
+ tb.innerHTML=DOCS.map(d=>{
+  const ents=new Set();d.chunks.forEach(ch=>chunkEnts(d.id,ch).forEach(id=>ents.add(id)));
+  const lv=d.level.indexOf('模拟')>=0?'p-warn':(d.level.indexOf('提取')>=0?'p-ok':'p-info');
+  return '<tr><td><b>'+esc(d.name)+'</b></td><td>'+esc(d.kind)+'</td><td class="num">'+d.chunks.length+'</td><td class="num">'+ents.size+'</td><td><span class="pill '+lv+'">'+esc(d.level)+'</span></td><td><button class="btn mini ghost kbView" data-doc="'+d.id+'">查看切片</button></td></tr>';}).join('');
+ tb.querySelectorAll('.kbView').forEach(b=>b.addEventListener('click',()=>{
+  renderChunks(DOCS.find(d=>d.id===b.dataset.doc));
+  $('chunkView').scrollIntoView({behavior:'smooth',block:'nearest'});}));
+}
+function renderChunks(doc){
+ $('chunkView').innerHTML='<h4 style="margin-top:0">'+esc(doc.name)+' <span class="pill p-brand">'+doc.chunks.length+' 切片</span></h4>'+
+  doc.chunks.map(ch=>{
+   const ents=chunkEnts(doc.id,ch);
+   return '<div class="chunk"><div class="ch-t">'+esc(ch.id)+' · '+esc(ch.title)+'</div><div>'+esc(ch.text)+'</div>'+
+    '<div class="ch-ents">'+ents.map(id=>{const n=nIdx[id];if(!n)return'';
+     return '<span class="chip" data-goto="'+id+'" style="padding:2px 8px;font-size:11.5px"><i style="width:8px;height:8px;border-radius:50%;background:'+TYPE_META[n.type].color+';display:inline-block"></i>'+esc(n.name.length>18?n.name.slice(0,18)+'…':n.name)+'</span>';}).join('')+'</div></div>';}).join('');
+ $('chunkView').querySelectorAll('.chip[data-goto]').forEach(cp=>cp.addEventListener('click',()=>{
+  selectNode(cp.dataset.goto);document.getElementById('graph').scrollIntoView({behavior:'smooth'});}));
+}
+
+/* ---- 对话问答 ---- */
+const CHAT_STATE={turns:0,lastMain:null,seq:0};
+const ASK_CHIPS=['ST240VIC 电堆的工作温度限值是多少？','电堆温度高限报警、功率被限制，怎么排查？','OCEAN200 低温环境能开机吗？','重卡场景有哪些案例？涉及哪些伙伴？','氢气泄漏报警怎么处置？','公司有哪些认证？','采购 10 台电堆什么价格？'];
+
+function addMsg(role,html){
+ const box=$('msgs');const m=document.createElement('div');m.className='msg '+role;
+ const av=role==='user'?'客':(role==='bot'?'智':'');
+ m.innerHTML=(role==='sys'?'':'<div class="av" style="background:'+(role==='user'?'#64748b':'var(--brand)')+'">'+av+'</div>')+'<div class="bub">'+html+'</div>';
+ box.appendChild(m);box.scrollTop=box.scrollHeight;return m;
+}
+function followUps(res,ents){
+ const dev=ents.find(e=>e.node.type==='device');
+ const flt=ents.find(e=>e.node.type==='fault');
+ const scn=ents.find(e=>e.node.type==='scenario');
+ const out=[];
+ if(dev){out.push(dev.node.name+' 常见哪些故障？');out.push(dev.node.name+' 的参数在哪一页手册？');}
+ if(flt){out.push('这类故障影响哪些系列？');if(dev)out.push(dev.node.name+' 还有哪些参数限值？');}
+ if(scn){out.push(scn.node.name.slice(0,2)+'场景推荐什么型号？');out.push('还有哪些客户案例？');}
+ if(res.intent==='honor')out.push('船用产品有什么认证？');
+ if(res.intent==='company')out.push('公司有哪些产品系列？');
+ if(!out.length){out.push('重卡场景有哪些案例？');out.push('CESP500 的额定产氢量？');}
+ return [...new Set(out)].slice(0,3);
+}
+function dbgStep(title,ms,body){$('dbg').insertAdjacentHTML('beforeend','<div class="dstep"><div class="dh">'+title+'<span class="ms">'+ms+'</span></div><div class="db">'+body+'</div></div>');$('dbg').scrollTop=$('dbg').scrollHeight;}
+
+async function ask(q,fromChip){
+ q=(q||'').trim();if(!q)return;
+ $('askInput').value='';
+ addMsg('user',esc(q));
+ CHAT_STATE.turns++;$('turnStat').textContent='第 '+CHAT_STATE.turns+' 轮';
+ const typing=addMsg('bot','<span class="typing"><i></i><i></i><i></i></span>');
+ $('dbg').innerHTML='';
+ const tAll=now();
+
+ /* 1 查询改写（多轮指代补全） */
+ let t=now();
+ let ents=recognizeEntities(q);
+ let qq=q,rewriteNote='无需改写：本轮含明确实体/意图';
+ const pron=/它|这个|那个|该型号|该系列|呢|超过|风险|怎么样|还有|影响哪些/.test(q);
+ if(!ents.length&&CHAT_STATE.lastMain&&(q.length<=15||pron)){qq=q+'（'+CHAT_STATE.lastMain.name+'）';ents=recognizeEntities(qq);rewriteNote='上轮主题「'+CHAT_STATE.lastMain.name+'」补全指代';}
+ const intentObj=INTENTS.find(i=>i.test(q))||null;
+ dbgStep('① 查询改写',(now()-t).toFixed(1)+' ms','原句：'+esc(q)+'<br>改写：'+esc(qq)+'<br><span class="muted">'+esc(rewriteNote)+'</span>');
+ await sleep(160);
+
+ /* 2 实体识别 */
+ t=now();
+ dbgStep('② 实体识别',(now()-t).toFixed(1)+' ms',ents.length?ents.slice(0,5).map(e=>'<span class="pill" style="background:'+TYPE_META[e.node.type].color+'22;color:'+TYPE_META[e.node.type].color+'">'+TYPE_META[e.node.type].zh+' · '+esc(e.node.name)+'</span> ').join('')+'<div class="small muted" style="margin-top:4px">'+esc(ents[0].via)+'</div>':'<span class="pill p-warn">无已知实体，走分词召回</span>');
+ await sleep(160);
+
+ /* 3 混合召回 */
+ t=now();const recall=searchKB(qq,6);
+ dbgStep('③ 混合召回 · 打分',(now()-t).toFixed(1)+' ms',recall.length?recall.map(r=>'<div class="recall"><span>'+esc(r.n.name.length>22?r.n.name.slice(0,22)+'…':r.n.name)+' <span class="muted">'+TYPE_META[r.n.type].zh+'</span></span><span class="sc">'+r.score+'</span></div>').join(''):'无召回');
+ await sleep(160);
+
+ /* 4 图谱遍历 + 答案 */
+ t=now();const res=answerQuestion(qq,intentObj?intentObj.id:undefined);
+ const hopN=res.hops.reduce((a,h)=>a+h.path.length,0);
+ dbgStep('④ 图谱遍历',(now()-t).toFixed(1)+' ms','意图：<span class="pill p-brand">'+esc((INTENTS.find(i=>i.id===res.intent)||{zh:'检索'}).zh)+'</span> · 遍历 '+hopN+' 条边'+(res.sim?' · <span class="pill p-warn">含模拟数据</span>':'')+res.hops.map(h=>'<div class="small muted" style="margin-top:4px">'+esc(h.label)+'</div>'+hopsHTML(h.path)).join(''));
+ await sleep(160);
+
+ /* 5 来源采纳 */
+ dbgStep('⑤ 来源采纳 · 约束校验',(now()-tAll).toFixed(0)+' ms（全程）',res.srcs.length?res.srcs.map((s,i)=>'<div class="recall"><span>['+(i+1)+'] '+esc(s.t)+(s.sim?' <span class="pill p-warn">模拟</span>':'')+'</span></div>').join('')+(res.handoff?'<div class="small muted" style="margin-top:4px">命中转人工规则：报价/合同/投诉类</div>':'<div class="small muted" style="margin-top:4px">越限保护、敏感信息过滤已通过</div>'):'未采纳来源');
+
+ typing.remove();
+ /* 答案气泡 + 引用 */
+ const cid='cit'+(++CHAT_STATE.seq);
+ let cites=res.srcs.map((s,i)=>'<span class="cite'+(s.sim?' sim':'')+'" data-i="'+i+'">['+(i+1)+'] '+esc(s.t.length>16?s.t.slice(0,16)+'…':s.t)+(s.sim?' · 模拟':'')+'</span>').join('');
+ let citeBoxes=res.srcs.map((s,i)=>{
+  const txt=getChunkText(s.doc,s.cid);
+  return '<div class="citebox" id="'+cid+'_'+i+'"><b>['+(i+1)+'] '+esc(s.t)+'</b>'+(s.sim?' <span class="pill p-warn">模拟数据</span>':'')+'<div style="margin-top:5px;white-space:pre-wrap">'+esc(txt||s.d)+'</div></div>';}).join('');
+ const fu=followUps(res,ents).map(f=>'<span class="chip" data-f="'+esc(f)+'">'+esc(f)+'</span>').join('');
+ const pathIds=[...new Set(res.hops.flatMap(h=>h.path.flatMap(p=>[p.from,p.to])))].filter(id=>nIdx[id]);
+ const act='<div class="actrow"><button class="fb fbUp">有用</button><button class="fb fbDn">无用</button>'+(pathIds.length?'<button class="fb fbG">在图谱中查看路径</button>':'')+'<button class="fb fbH">转人工</button></div>';
+ const m=addMsg('bot',res.answer+'<div>'+cites+'</div>'+citeBoxes+'<div class="follow">'+fu+'</div>'+act);
+ /* 引用展开 */
+ m.querySelectorAll('.cite').forEach(c=>c.addEventListener('click',()=>{
+  const b=$(cid+'_'+c.dataset.i);b.classList.toggle('show');}));
+ /* 追问 */
+ m.querySelectorAll('.follow .chip').forEach(c=>c.addEventListener('click',()=>ask(c.dataset.f)));
+ /* 反馈与动作 */
+ const up=m.querySelector('.fbUp'),dn=m.querySelector('.fbDn');
+ if(up)up.addEventListener('click',()=>{up.classList.add('on');if(dn)dn.classList.remove('on');});
+ if(dn)dn.addEventListener('click',()=>{dn.classList.add('on');if(up)up.classList.remove('on');addMsg('sys','已记录反馈。该问题将进入人工复核队列，用于知识库迭代。');});
+ const g=m.querySelector('.fbG');if(g)g.addEventListener('click',()=>{highlightPath(pathIds);document.getElementById('graph').scrollIntoView({behavior:'smooth'});});
+ const fh=m.querySelector('.fbH');if(fh)fh.addEventListener('click',function(){const id=addTicket(q,'用户主动转人工');this.outerHTML='<span class="pill p-warn">已生成工单 '+id+'</span>';});
+ if(res.handoff){const tk=TICKETS[TICKETS.length-1];addMsg('sys','已自动转人工：工单 '+(tk?tk.id:'')+'，人工客服将跟进（报价/合同/投诉类问题不在知识库授权范围）。');}
+ /* 主题记忆 */
+ if(ents.length)CHAT_STATE.lastMain=ents[0].node;
+ window.__lastPath=pathIds;
+}
+
+function bindChat(){
+ $('askChips').innerHTML='<span class="small muted">示例：</span>'+ASK_CHIPS.map(c=>'<span class="chip">'+esc(c)+'</span>').join('');
+ $('askChips').querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>ask(c.textContent)));
+ $('askBtn').addEventListener('click',()=>ask($('askInput').value));
+ $('askInput').addEventListener('keydown',e=>{if(e.key==='Enter')ask($('askInput').value);});
+ addMsg('sys','知识库已就绪：产品单页 18 页（27 型号参数真实提取）、宣传册、运维手册（排查步骤为模拟）。可直接提问或追问。');
+}
+
+/* ---- 故障速查 ---- */
+function renderFaults(){
+ $('faultList').innerHTML=FAULTS.map(f=>{
+  const names=f.series.map(s=>(SERIES.find(x=>x.id===s)||{}).name).join('、');
+  return '<div class="faultrow" data-f="'+f.id+'"><div class="fh"><span class="pill p-ng">故障</span><span class="fn">'+esc(f.zh)+'</span><span class="fs">影响：'+esc(names)+'</span><span class="ar">›</span></div>'+
+  '<div class="fb2"><div><b>现象：</b>'+esc(f.symptom)+'</div>'+
+  '<div style="margin-top:6px"><b>排查步骤</b> <span class="pill p-warn">模拟运维细则</span>：</div><ol style="margin:4px 0 6px 20px">'+f.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+
+  '<div><b>真实锚点：</b>'+esc(f.anchor)+'</div>'+
+  '<div class="small muted" style="margin-top:4px">'+esc(f.section)+'</div>'+
+  '<div class="actrow"><button class="btn mini askF">在对话中提问</button></div></div></div>';}).join('');
+ $('faultList').querySelectorAll('.faultrow').forEach(r=>{
+  r.querySelector('.fh').addEventListener('click',()=>r.classList.toggle('open'));
+  r.querySelector('.askF').addEventListener('click',()=>{
+   const f=FAULTS.find(x=>x.id===r.dataset.f);
+   document.getElementById('chat').scrollIntoView({behavior:'smooth'});
+   ask(f.zh+'，怎么排查？');});});
+}
+
+/* ---- 知识图谱（3D 球面投影：可拖拽转动 / 自动旋转 / 下拉筛选 / 关键词聚焦） ---- */
+const R={company:16,series:10,device:6.5,page:4,fault:9,scenario:9,case:5,partner:6,honor:5,cert:5.5,project:5,industry:8,fact:4};
+const LABEL_TYPES=new Set(['company','series','device','fault','scenario','partner','industry']);
+const POS={};          // 3D 单位球面坐标 {x,y,z}
+const edgeEls=[];
+let gW=1160,gH=620,gAuto=true,ghlSet=null;
+const rot={x:-0.32,y:0.55};
+const SVGNS='http://www.w3.org/2000/svg';
+function svgEl(tag,attrs){const el=document.createElementNS(SVGNS,tag);Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,v));return el;}
+function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return h;}
+
+(function layout3D(){
+ /* 组锚点：系列按 9 方位、场景按 8 方位均匀分布 */
+ const sDir={};SERIES.forEach((s,i)=>{const a=i/9*2*Math.PI;sDir[s.id]={x:Math.cos(a),z:Math.sin(a)};});
+ const cDir={};SCENARIOS.forEach((sc,i)=>{const a=(i+0.5)/8*2*Math.PI;cDir[sc.id]={x:Math.cos(a),z:Math.sin(a)};});
+ function place(n,cx,cy,cz,jit){
+  const h=hashStr(n.id);const j1=((h%97)/97-0.5)*jit,j2=((h%89)/89-0.5)*jit,j3=((h%83)/83-0.5)*jit;
+  let x=cx+j1,y=cy+j2*0.7,z=cz+j3;const L=Math.sqrt(x*x+y*y+z*z)||1;
+  POS[n.id]={x:x/L,y:y/L,z:z/L};}
+ N.forEach(n=>{
+  if(n.type==='company'){POS[n.id]={x:0,y:0,z:0};return;}
+  if(n.type==='fact'){place(n,0,n.id.indexOf('tech_')===0?0.75:-0.75,0,0.28);return;}
+  if(n.type==='series'){const d=sDir[n.id.replace('s_','')];place(n,d.x*0.52,0,d.z*0.52,0.10);return;}
+  if(n.type==='device'){const d=sDir[(n.props.系列&&SERIES.find(s=>s.name===n.props.系列)||{}).id]||{x:0,z:1};place(n,d.x*0.86,(hashStr(n.id)%53/53-0.5)*0.24,d.z*0.86,0.10);return;}
+  if(n.type==='page'){const d=sDir[(SERIES.find(s=>s.name===n.props.所属系列)||{}).id]||{x:0,z:1};place(n,d.x*0.68,0.22,d.z*0.68,0.08);return;}
+  if(n.type==='fault'){place(n,0,0.58,0,0.55);return;}
+  if(n.type==='scenario'){const d=cDir[n.id.replace('sc_','')];place(n,d.x*0.48,-0.32,d.z*0.48,0.10);return;}
+  if(n.type==='case'){const sc=SCENARIOS.find(s=>s.name===n.props.场景);const d=cDir[sc?sc.id:'other']||{x:0,z:1};place(n,d.x*0.76,-0.44,d.z*0.76,0.09);return;}
+  if(n.type==='partner'){place(n,0.30,-0.62,0.30,0.62);return;}
+  if(n.type==='honor'||n.type==='cert'||n.type==='project'){place(n,0.34,-0.52,-0.42,0.5);return;}
+  place(n,-0.55,0.30,-0.55,0.42); /* industry 层2 */
+ });
+})();
+
+function project(p){
+ const cy=Math.cos(rot.y),sy=Math.sin(rot.y),cx=Math.cos(rot.x),sx=Math.sin(rot.x);
+ const x1=p.x*cy+p.z*sy, z1=-p.x*sy+p.z*cy;
+ const y1=p.y*cx-z1*sx, z2=p.y*sx+z1*cx;
+ const RR=Math.min(gW,gH)*0.40, persp=2.3, s=persp/(persp-z2);
+ return {x:gW/2+x1*RR*s, y:gH/2+y1*RR*s, z:z2, s};
+}
+function ptOf(svg,ev){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse());}
+
+function drawEdges(vis){
+ const gE=$('gedge');if(!gE)return;
+ let html='';
+ edgeEls.forEach(rec=>{
+  const e=rec.e;if(!vis.has(e.s)||!vis.has(e.t))return;
+  const a=project(POS[e.s]),b=project(POS[e.t]);
+  const front=(a.z+b.z)/2>-0.15;
+  const em=ghlSet&&ghlSet.has(e.s)&&ghlSet.has(e.t);
+  const stroke=em?'#f59e0b':(e.layer===2?'#c3cede':(front?'#ccd6e4':'#e4eaf3'));
+  const w=em?2:(e.layer===2?0.5:(front?0.9:0.6));
+  html+='<line data-e="'+rec.i+'" class="gedge'+(em?' emph':'')+'" x1="'+a.x.toFixed(1)+'" y1="'+a.y.toFixed(1)+'" x2="'+b.x.toFixed(1)+'" y2="'+b.y.toFixed(1)+'" stroke="'+stroke+'" stroke-width="'+w+'" style="transition:opacity .25s"/>';
+ });
+ gE.innerHTML=html;
+}
+function drawEdgesEm(){
+ const gE=$('gedge');if(!gE)return;
+ [...gE.querySelectorAll('line')].forEach(l=>{
+  const e=E[+l.dataset.e];const em=ghlSet&&ghlSet.has(e.s)&&ghlSet.has(e.t);
+  l.setAttribute('stroke',em?'#f59e0b':(e.layer===2?'#c3cede':'#ccd6e4'));
+  l.setAttribute('stroke-width',em?2:(e.layer===2?0.5:0.9));});
+}
+
+function applyFilter(){
+ const showL2=$('gl2')&&$('gl2').checked;
+ const tp=$('gtype')?$('gtype').value:'', rel=$('grel')?$('grel').value:'', ser=$('gseries')?$('gseries').value:'';
+ const kw=(($('gfind')||{}).value||'').trim().toLowerCase();
+ const vis=new Set();
+ N.forEach(n=>{
+  let v=true;
+  if(n.layer===2&&!showL2)v=false;
+  if(v&&tp&&n.type!==tp)v=false;
+  if(v&&ser){
+   if(n.type==='device')v=(n.props.系列===ser);
+   else if(n.type==='page')v=(n.props.所属系列===ser);
+   else if(n.type==='series')v=(n.name===ser);
+   else if(n.type==='fault'){const f=FAULTS.find(x=>'f_'+x.id===n.id);v=!!(f&&f.series.some(sdx=>(SERIES.find(s=>s.id===sdx)||{}).name===ser));}
+   else v=false;}
+  if(v&&kw&&n.name.toLowerCase().indexOf(kw)<0)v=false;
+  if(v)vis.add(n.id);});
+ document.querySelectorAll('.gnode').forEach(g=>{
+  g.style.display=vis.has(g.dataset.id)?'':'none';});
+ drawEdges(vis);
+ if(rel){ /* 关系筛选：仅显示目标关系边 */
+  [...$('gedge').querySelectorAll('line')].forEach(l=>{
+   const e=E[+l.dataset.e];
+   if(e.rel.replace('⁻','')!==rel)l.style.display='none';});}
+ const fill=$('gsel');
+ if(fill){fill.innerHTML='';const op0=document.createElement('option');op0.value='';op0.textContent='定位到节点…';fill.appendChild(op0);
+  N.filter(n=>vis.has(n.id)).sort((a,b)=>a.type.localeCompare(b.type)).forEach(n=>{const op=document.createElement('option');op.value=n.id;op.textContent=TYPE_META[n.type].zh+' · '+n.name;fill.appendChild(op);});}
+ const edgeVis=[...$('gedge').querySelectorAll('line')].filter(l=>l.style.display!=='none').length;
+ $('gstat').textContent=vis.size+' / '+N.length+' 节点 · '+edgeVis+' 边';
+ renderPositions();
+}
+
+function renderPositions(){
+ document.querySelectorAll('.gnode').forEach(g=>{
+  const n=nIdx[g.dataset.id];if(!n||g.style.display==='none')return;
+  const pr=project(POS[n.id]);
+  g.setAttribute('transform','translate('+pr.x.toFixed(1)+','+pr.y.toFixed(1)+') scale('+pr.s.toFixed(3)+')');
+  const front=pr.z>-0.15;
+  g.style.opacity=ghlSet?(ghlSet.has(n.id)?1:0.15):(front?1:0.38);});
+}
+
+function initGraph(){
+ const svg=$('gsvg');if(!svg)return;
+ svg.setAttribute('viewBox','0 0 1160 620');
+ const gE=svgEl('g',{id:'gedge'}),gN=svgEl('g',{id:'gnode'});
+ svg.appendChild(gE);svg.appendChild(gN);
+ E.forEach((e,i)=>edgeEls.push({i,e}));
+ N.forEach(n=>{
+  const g=svgEl('g',{class:'gnode','data-id':n.id,style:'cursor:pointer'});
+  g.appendChild(svgEl('circle',{r:R[n.type]||5,fill:TYPE_META[n.type].color,stroke:'#fff','stroke-width':1.2}));
+  const ti=svgEl('title',{});ti.textContent=n.name;g.appendChild(ti);
+  if(LABEL_TYPES.has(n.type)){const tx=svgEl('text',{x:0,y:(R[n.type]||5)+9,'text-anchor':'middle','font-size':n.type==='device'?7.5:9,fill:'#334155','pointer-events':'none'});
+   tx.textContent=n.name.length>12?n.name.slice(0,12)+'…':n.name;g.appendChild(tx);}
+  g.addEventListener('click',ev=>{ev.stopPropagation();selectNode(n.id);});
+  gN.appendChild(g);});
+ /* 工具条：两个下拉框 + 关键词 + 定位下拉 + 转动控制 */
+ const rels=[...new Set(E.map(e=>e.rel.replace('⁻','')))];
+ $('gtool').innerHTML=
+  '<label style="display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="gl2"> 行业层</label>'+
+  '<select id="gtype"><option value="">全部类型</option>'+Object.entries(TYPE_META).map(([k,v])=>'<option value="'+k+'">'+v.zh+'</option>').join('')+'</select>'+
+  '<select id="grel"><option value="">全部关系</option>'+rels.map(r=>'<option value="'+r+'">'+r+'</option>').join('')+'</select>'+
+  '<select id="gseries"><option value="">全部系列</option>'+SERIES.map(s=>'<option value="'+s.name+'">'+s.short+'</option>').join('')+'</select>'+
+  '<input type="text" id="gfind" placeholder="搜索节点…" style="width:110px">'+
+  '<select id="gsel" style="max-width:170px"><option value="">定位到节点…</option></select>'+
+  '<button class="btn mini ghost" id="gspin">⏸ 停止转动</button>'+
+  '<button class="btn mini ghost" id="greset">复位</button>'+
+  '<span class="small muted" id="gstat"></span>';
+ $('glegend').innerHTML=Object.entries(TYPE_META).map(([k,v])=>'<span><i style="background:'+v.color+'"></i>'+v.zh+'</span>').join('')+'<span class="muted" style="margin-left:auto">拖拽空白处转动 · 滚轮缩放</span>';
+ /* 事件 */
+ ['gl2','gtype','grel','gseries'].forEach(id=>$(id).addEventListener('change',applyFilter));
+ let kwT=null;$('gfind').addEventListener('input',()=>{clearTimeout(kwT);kwT=setTimeout(applyFilter,180);});
+ $('gsel').addEventListener('change',()=>{if($('gsel').value)selectNode($('gsel').value);});
+ $('gspin').addEventListener('click',()=>{gAuto=!gAuto;$('gspin').textContent=gAuto?'⏸ 停止转动':'▶ 自动旋转';});
+ $('greset').addEventListener('click',()=>{rot.x=-0.32;rot.y=0.55;gAuto=true;$('gspin').textContent='⏸ 停止转动';
+  ['gtype','grel','gseries','gfind'].forEach(id=>{$(id).value='';});$('gl2').checked=false;ghlSet=null;applyFilter();});
+ /* 拖拽转动 + 滚轮缩放（缩放作用于 viewBox） */
+ let drag=null,moved=0;
+ svg.addEventListener('mousedown',e=>{drag=ptOf(svg,e);moved=0;svg.style.cursor='grabbing';});
+ window.addEventListener('mousemove',e=>{if(!drag)return;const p=ptOf(svg,e);
+  const dx=p.x-drag.x,dy=p.y-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
+  rot.y+=dx*0.005;rot.x+=dy*0.005;rot.x=Math.max(-1.5,Math.min(1.5,rot.x));
+  drag=p;renderPositions();drawEdges(curVis());});
+ window.addEventListener('mouseup',()=>{drag=null;svg.style.cursor='grab';});
+ svg.addEventListener('click',()=>{if(moved<6){ghlSet=null;applyFilter();$('gdetail').innerHTML='<p class="muted small">点击图中节点查看属性与相邻关系。</p>';}});
+ svg.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?0.92:1.08;
+  const m=svg.viewBox.baseVal;const cx=m.x+m.width/2,cy2=m.y+m.height/2;
+  let nw=Math.max(500,Math.min(2400,m.width*f));const nh=nw*620/1160;
+  m.x=cx-nw/2;m.y=cy2-nh/2;m.width=nw;m.height=nh;},{passive:false});
+ /* 自动转动 */
+ let lastT=0;
+ (function spin(t){requestAnimationFrame(spin);if(!gAuto||drag)return;
+  if(t-lastT<33)return;lastT=t;rot.y+=0.0032;renderPositions();drawEdges(curVis());})(0);
+ applyFilter();
+}
+function curVis(){const s=new Set();document.querySelectorAll('.gnode').forEach(g=>{if(g.style.display!=='none')s.add(g.dataset.id);});return s;}
+
+function gFocus(ids,mode){
+ ghlSet=new Set(ids);
+ document.querySelectorAll('.gnode').forEach(g=>{
+  const on=ghlSet.has(g.dataset.id);
+  if(g.style.display==='none')return;
+  g.style.opacity=on?1:0.15;
+  const c=g.querySelector('circle');
+  if(c){c.setAttribute('stroke',on?'#f59e0b':'#fff');c.setAttribute('stroke-width',on?3:1.2);}});
+ drawEdgesEm();
+ if($('gstat'))$('gstat').textContent=(mode==='path'?'推理路径':'实体定位')+'：'+ids.length+' 个节点';
+}
+function selectNode(id){
+ ghlSet=null;const n=nIdx[id];if(!n)return;
+ gFocus([id].concat((adj[id]||[]).slice(0,6).map(e=>e.to)),'loc');
+ const nbs=adj[id]||[];
+ $('gdetail').innerHTML='<div class="gt">'+esc(n.name)+'</div><div class="gc">'+n.id+' · <span class="pill" style="background:'+TYPE_META[n.type].color+'22;color:'+TYPE_META[n.type].color+'">'+TYPE_META[n.type].zh+'</span> <span class="pill '+(n.layer===2?'p-info':'p-brand')+'">'+(n.layer===2?'层2 行业本体':'层1 企业本体')+'</span></div>'+
+  '<h4>属性</h4><table><tbody>'+Object.entries(n.props).map(([k,v])=>{
+   let val=Array.isArray(v)?v.join('；'):String(v);if(typeof v==='object')val=Object.entries(v).map(([a,b])=>a+'：'+b).join('；');
+   return '<tr><td style="white-space:nowrap;color:#64748b">'+esc(k)+'</td><td>'+esc(val.length>160?val.slice(0,160)+'…':val)+'</td></tr>';}).join('')+'</tbody></table>'+
+  '<h4>相邻关系（'+nbs.length+'）</h4>'+nbs.slice(0,14).map(e=>'<div class="nb" data-id="'+e.to+'"><span>'+esc((nIdx[e.to]||{}).name||e.to)+'</span><span class="rel">'+esc(e.rel)+'</span></div>').join('')+
+  (nbs.length>14?'<div class="small muted">…其余 '+(nbs.length-14)+' 条略</div>':'');
+ $('gdetail').querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>selectNode(b.dataset.id)));
+}
+function highlightPath(ids){
+ ghlSet=new Set(ids);
+ gFocus(ids,'path');
+}
+
+/* ---- 导航 ---- */
+function bindNav(){
+ const ids=['kb','chat','graph','faults'];
+ const links=[...document.querySelectorAll('nav a')];
+ function spy(){
+  const y=window.scrollY;
+  $('progress').style.width=(y/Math.max(1,document.body.scrollHeight-innerHeight)*100)+'%';
+  $('toTop').classList.toggle('show',y>600);
+  let cur=ids[0];ids.forEach(id=>{const el=$(id);if(el&&el.offsetTop-80<=y)cur=id;});
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));}
+ window.addEventListener('scroll',spy,{passive:true});spy();
+ $('toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+}
+
+/* ---- 启动 ---- */
+renderKB();bindChat();initGraph();renderFaults();bindNav();
+
+</script>
+</body>
+</html>
